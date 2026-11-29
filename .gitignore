@@ -2,3 +2,8 @@
 ._*
 __pycache__/
 *.py[cod]
+
+# Local agent task tracking; keep these files out of Git.
+/TODOlist.md
+/todotemp.md
+/done.md
