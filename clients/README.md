@@ -9,19 +9,19 @@ client-specific outputs from it:
 | Surge profile | [`surge/Ticket.conf`](./surge/Ticket.conf) | Canonical sanitized template |
 | Shadowrocket profile | [`shadowrocket/Ticket.conf`](./shadowrocket/Ticket.conf) | Adapted profile; import a proxy subscription separately |
 | Mihomo / Clash Meta profile | [`mihomo/Ticket.yaml`](./mihomo/Ticket.yaml) | YAML profile; replace its subscription placeholder |
-| Shadowrocket rules | [`shadowrocket/rules/`](./shadowrocket/rules/) | Generated from canonical lists |
-| Mihomo / Clash Meta rules | [`mihomo/rules/`](./mihomo/rules/) | Generated YAML providers |
+| Shadowrocket rules | [`../rules/`](../rules/) | Uses canonical `.list` sources directly |
+| Mihomo / Clash Meta rules | [`../rules/mihomo/`](../rules/mihomo/) | Generated YAML providers |
 
-`Surge/rules/` is now a generated compatibility path because existing profiles
-may use its public raw URLs. The top-level `exports/` directory contains
-generated compatibility copies for previously published URLs. New integrations
-should use the client-specific generated files under this directory; keep
-canonical matchers in `rules/` and do not edit generated files by hand.
+`rules/` is the only location for rule data. Its top-level `.list` files are
+canonical; `rules/mihomo/` contains generated YAML adapters. Do not edit
+generated files by hand. The former top-level `Surge/` and `exports/` paths
+have been removed. Existing RAW URLs under those paths no longer work; update
+consumers to the canonical rules or the corresponding client-specific URL.
 
-Client profiles live alongside one another under this directory. The old
-`Surge/conf/Ticket.conf` path is kept as a generated compatibility copy. Run
-`python3 scripts/generate_profiles.py` after changing the canonical Surge
-profile, and `python3 scripts/generate_profiles.py --check` in validation.
+Client configuration lives under this directory. Shadowrocket profiles refer
+directly to canonical `.list` files. Run
+`python3 scripts/generate_mihomo_rules.py` after changing canonical rules, and
+`python3 scripts/generate_mihomo_rules.py --check` in validation.
 
 The Clash profile uses Mihomo rule providers for its client-specific external
 lists. The Shadowrocket profile uses Shadowrocket-format upstream lists. Both
@@ -43,9 +43,8 @@ lists may no longer receive updates; no replacement source has been selected.
    generated files.
 2. Add a lowercase client directory and a sanitized client profile.
 3. Add or update a renderer under `scripts/` only after confirming the target
-   client's current rule-provider format; keep generated rules under
-   `clients/<client>/rules/` and preserve existing `exports/` URLs as generated
-   compatibility copies.
+   client's current rule-provider format; keep any generated rule adapters
+   under `rules/<client>/`.
 4. Add focused tests and CI checks, and document app/version-specific import
    limitations.
 5. Keep proxy nodes, subscriptions, DNS credentials, and device settings out

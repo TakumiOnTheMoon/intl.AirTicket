@@ -2,13 +2,11 @@
 
 [`Ticket.conf`](./Ticket.conf) is the canonical, sanitized Surge example
 profile. It contains no personal proxy nodes or subscription credentials.
-`Surge/conf/Ticket.conf` is retained as a generated compatibility copy.
 
 ## Conventions
 
 - Keep policy-free domain lists in the top-level [`rules/`](../../rules/).
-- Treat `Surge/rules/` as generated compatibility aliases only; update the
-  canonical lists and regenerate rather than editing those files directly.
+- Keep all reusable Surge configuration in this client directory.
 - Preserve the existing section order used by the example profile unless a documented Surge requirement calls for a change:
   `[General]`, `[Proxy]`, `[Proxy Group]`, `[Rule]`, followed by optional sections such as `[Host]`, `[URL Rewrite]`, `[Script]`, `[MITM]`.
 - Use one section header per line, exactly as supported by Surge. Do not duplicate a section to append items; add them to the existing section.
@@ -33,6 +31,6 @@ profile. It contains no personal proxy nodes or subscription credentials.
 ## Validation and review
 
 - Review changed lines for valid section placement, delimiter/quoting consistency, unresolved ruleset references, and accidental policy or secret inclusion.
-- Run `python3 -m unittest discover -s tests -v`, `python3 scripts/validate_rulesets.py`, and `python3 scripts/export_rulesets.py --check` when relevant.
+- Run `python3 -m unittest discover -s tests -v`, `python3 scripts/validate_rulesets.py`, and `python3 scripts/generate_mihomo_rules.py --check` when relevant.
 - If Surge is available, import only a sanitized isolated test profile. Never use a production profile for smoke testing without explicit authorization.
 - Static checks do not prove that the profile imports or routes traffic correctly. State when Surge/client import testing was unavailable.

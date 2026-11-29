@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the syntax and basic consistency of the repository's Surge rulesets."""
+"""Validate the syntax and consistency of canonical domain rulesets."""
 
 from __future__ import annotations
 
@@ -12,17 +12,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RULES_DIR = ROOT / "rules"
-LEGACY_RULESET_PATHS = {
-    "AppleIntelligence": "apple-intelligence",
-    "AppleLocations": "apple-locations",
-    "DevTools": "developer-tools",
-    "Fin_Flex": "finance-flexible",
-    "Fin_Tel_CA": "finance-telecom-canada",
-    "Fin_Tel_DE": "finance-telecom-germany",
-    "Fin_Tel_HK": "finance-telecom-hong-kong",
-    "Fin_Tel_UK": "finance-telecom-united-kingdom",
-    "Fin_Tel_US": "finance-telecom-united-states",
-}
 SUPPORTED_RULE_TYPES = {"DOMAIN", "DOMAIN-SUFFIX"}
 DOMAIN_PATTERN = re.compile(
     r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+"

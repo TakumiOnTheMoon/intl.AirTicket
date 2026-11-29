@@ -10,8 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import validate_rulesets  # noqa: E402
-import export_rulesets  # noqa: E402
-import generate_profiles  # noqa: E402
+import generate_mihomo_rules  # noqa: E402
 
 
 EOF_MARKER = "################## EOF ##################"
@@ -108,27 +107,27 @@ class RulesetValidatorTests(unittest.TestCase):
         self.assertTrue(any("expected one" in error and "footer" in error for error in errors))
 
 
-class RulesetExportTests(unittest.TestCase):
+class MihomoProviderTests(unittest.TestCase):
     def test_clash_provider_keeps_policy_out_of_payload(self) -> None:
         source = ROOT / "rules" / "sample.list"
         content = HEADER + "\nDOMAIN-SUFFIX,example.com\n" + EOF_MARKER + "\n"
 
-        output = export_rulesets.render_clash_provider(source, content)
+        output = generate_mihomo_rules.render_mihomo_provider(source, content)
 
         self.assertIn("payload:\n  - DOMAIN-SUFFIX,example.com\n", output)
         self.assertNotIn(",DIRECT", output)
         self.assertNotIn(",PROXY", output)
 
-    def test_shadowrocket_export_preserves_canonical_rule_lines(self) -> None:
+    def test_mihomo_provider_uses_canonical_rule_lines(self) -> None:
         source = ROOT / "rules" / "sample.list"
         content = HEADER + "\nDOMAIN,login.example.com\n" + EOF_MARKER + "\n"
 
-        output = export_rulesets.render_shadowrocket(source, content)
+        output = generate_mihomo_rules.render_mihomo_provider(source, content)
 
-        self.assertIn("DOMAIN,login.example.com\n", output)
+        self.assertIn("payload:\n  - DOMAIN,login.example.com\n", output)
         self.assertIn("GENERATED FROM: rules/sample.list", output)
 
-    def test_legacy_raw_paths_are_generated_from_canonical_rules(self) -> None:
+    def test_mihomo_rule_files_are_generated_from_canonical_rules(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
             source_dir = root / "rules"
@@ -137,28 +136,13 @@ class RulesetExportTests(unittest.TestCase):
             content = HEADER + "\nDOMAIN-SUFFIX,example.com\n" + EOF_MARKER + "\n"
             source_path.write_text(content, encoding="utf-8")
 
-            with patch.dict(
-                export_rulesets.LEGACY_RULESET_PATHS,
-                {"OldName": "sample"},
-                clear=True,
-            ):
-                expected = export_rulesets.expected_exports(
-                    source_dir, root / "exports", root / "clients"
-                )
+            expected = generate_mihomo_rules.expected_mihomo_rules(source_dir)
+            mihomo_rules = root / "rules" / "mihomo" / "sample.yaml"
+            self.assertEqual(set(expected), {mihomo_rules})
+            self.assertIn("GENERATED FROM: rules/sample.list", expected[mihomo_rules])
+            self.assertIn("payload:", expected[mihomo_rules])
 
-            legacy_rules = root / "Surge" / "rules" / "OldName.list"
-            legacy_shadowrocket = root / "exports" / "Shadowrocket" / "OldName.list"
-            legacy_clash = root / "exports" / "Clash" / "OldName.yaml"
-            self.assertIn("DEPRECATED", expected[legacy_rules])
-            self.assertIn("rules/sample.list", expected[legacy_rules])
-            self.assertEqual(
-                export_rulesets.active_rules(expected[legacy_rules]),
-                export_rulesets.active_rules(content),
-            )
-            self.assertIn("DOMAIN-SUFFIX,example.com", expected[legacy_shadowrocket])
-            self.assertIn("payload:", expected[legacy_clash])
-
-    def test_export_check_detects_missing_or_stale_files(self) -> None:
+    def test_mihomo_rule_check_detects_missing_stale_and_unexpected_files(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
             source_dir = root / "rules"
@@ -168,54 +152,26 @@ class RulesetExportTests(unittest.TestCase):
                 HEADER + "\nDOMAIN-SUFFIX,example.com\n" + EOF_MARKER + "\n",
                 encoding="utf-8",
             )
-            output_dir = root / "exports"
-            with patch.dict(
-                export_rulesets.LEGACY_RULESET_PATHS,
-                {"OldName": "sample"},
-                clear=True,
-            ):
-                expected = export_rulesets.expected_exports(
-                    source_dir, output_dir, root / "clients"
-                )
+            expected = generate_mihomo_rules.expected_mihomo_rules(source_dir)
+            self.assertEqual(len(expected), 1)
+            self.assertTrue(generate_mihomo_rules.check_mihomo_rules(source_dir))
 
-                self.assertEqual(len(expected), 7)
-                self.assertTrue(
-                    export_rulesets.check_exports(
-                        source_dir, output_dir, root / "clients"
-                    )
-                )
             for path, content in expected.items():
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(content, encoding="utf-8")
-            with patch.dict(
-                export_rulesets.LEGACY_RULESET_PATHS,
-                {"OldName": "sample"},
-                clear=True,
-            ):
-                self.assertEqual(
-                    export_rulesets.check_exports(
-                        source_dir, output_dir, root / "clients"
-                    ),
-                    [],
-                )
-            legacy_rules = root / "Surge" / "rules" / "OldName.list"
-            legacy_rules.write_text("stale\n", encoding="utf-8")
-            with patch.dict(
-                export_rulesets.LEGACY_RULESET_PATHS,
-                {"OldName": "sample"},
-                clear=True,
-            ):
-                self.assertTrue(
-                    export_rulesets.check_exports(
-                        source_dir, output_dir, root / "clients"
-                    )
-                )
+
+            self.assertEqual(generate_mihomo_rules.check_mihomo_rules(source_dir), [])
+            next(iter(expected)).write_text("stale\n", encoding="utf-8")
+            errors = generate_mihomo_rules.check_mihomo_rules(source_dir)
+            self.assertTrue(any("missing or stale" in error for error in errors))
+
+            unexpected = source_dir / "mihomo" / "extra.yaml"
+            unexpected.write_text("extra\n", encoding="utf-8")
+            errors = generate_mihomo_rules.check_mihomo_rules(source_dir)
+            self.assertTrue(any("unexpected generated file" in error for error in errors))
 
 
 class ClientProfileTests(unittest.TestCase):
-    def test_legacy_surge_profile_is_generated_from_canonical_profile(self) -> None:
-        self.assertTrue(generate_profiles.check_profile())
-
     def test_mihomo_rule_set_references_have_providers_and_files(self) -> None:
         profile_path = ROOT / "clients" / "mihomo" / "Ticket.yaml"
         content = profile_path.read_text(encoding="utf-8")
@@ -237,7 +193,7 @@ class ClientProfileTests(unittest.TestCase):
             file_match = re.search(
                 r"^    url: https://raw\.githubusercontent\.com/"
                 r"TakumiOnTheMoon/intl\.AirTicket/refs/heads/main/"
-                r"clients/mihomo/rules/([a-z0-9-]+\.yaml)$",
+                r"rules/mihomo/([a-z0-9-]+\.yaml)$",
                 entry,
                 re.MULTILINE,
             )
@@ -248,24 +204,24 @@ class ClientProfileTests(unittest.TestCase):
         self.assertLessEqual(set(client_providers), referenced_names)
         self.assertTrue(
             all(
-                (ROOT / "clients" / "mihomo" / "rules" / name).is_file()
+                (ROOT / "rules" / "mihomo" / name).is_file()
                 for name in client_providers.values()
             )
         )
 
-    def test_shadowrocket_profile_uses_generated_air_ticket_lists(self) -> None:
+    def test_shadowrocket_profile_references_canonical_rule_lists(self) -> None:
         profile_path = ROOT / "clients" / "shadowrocket" / "Ticket.conf"
         content = profile_path.read_text(encoding="utf-8")
         referenced = re.findall(
             r"raw\.githubusercontent\.com/TakumiOnTheMoon/intl\.AirTicket/"
-            r"refs/heads/main/clients/shadowrocket/rules/([a-z0-9-]+\.list)",
+            r"refs/heads/main/rules/([a-z0-9-]+\.list)",
             content,
         )
 
         self.assertEqual(len(referenced), 8)
         self.assertTrue(
             all(
-                (ROOT / "clients" / "shadowrocket" / "rules" / name).is_file()
+                (ROOT / "rules" / name).is_file()
                 for name in referenced
             )
         )

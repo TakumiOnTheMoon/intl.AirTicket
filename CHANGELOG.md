@@ -6,18 +6,18 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 
 ## [Unreleased]
 ### Added
-- Added a dependency-free ruleset validator and GitHub Actions check for syntax, metadata, duplicates, tests, and generated client exports.
-- Added unit tests for validation/export behavior and generated Shadowrocket and Mihomo/Clash Meta rule-provider formats.
+- Added a dependency-free ruleset validator and GitHub Actions check for syntax, metadata, duplicates, tests, and generated client rules.
+- Added unit tests for validation and Mihomo/Clash Meta rule-provider generation.
 ### Changed
-- Organized client profiles in parallel `clients/surge`, `clients/shadowrocket`, and `clients/mihomo` directories; retained the old Surge profile path as a generated compatibility copy.
+- Organized Surge, Shadowrocket, and Mihomo profiles in parallel `clients/` subdirectories; consolidated all rule data under `rules/`.
 - Added sanitized Shadowrocket and Mihomo/Clash Meta profile templates based on the Surge example, with documented client-specific routing and DNS limitations.
-- Moved canonical rules and their evidence guide into the client-independent `rules/` directory, adopted lowercase kebab-case filenames, and kept old RAW paths as generated compatibility aliases.
+- Moved canonical rules and their evidence guide into the client-independent `rules/` directory and adopted lowercase kebab-case filenames.
 - Updated the Surge example and client documentation to use the canonical rule paths.
-- Updated the sanitized Surge template with current DNS/DoH, Apple service, CDN GeoIP, and `no-resolve` settings; documented the stable multi-client source/export layout.
-- Added a Surge configuration writing standard and removed the BT/P2P and personal-custom rulesets with their references and generated exports.
+- Updated the sanitized Surge template with current DNS/DoH, Apple service, CDN GeoIP, and `no-resolve` settings; documented the multi-client source layout.
+- Added a Surge configuration writing standard and removed the BT/P2P and personal-custom rulesets with their references and generated client rules.
 - Merged domain-only Apple, US, and Germany updates from GitHub; excluded an unsubstantiated broad third-party analytics domain.
 - Re-scoped `AppleIntelligence.list` to Siri, Apple Intelligence, APNs, and relay domains; the upstream revision no longer includes Apple News and Podcasts.
-- Documented canonical rules as the source for generated multi-client exports.
+- Documented canonical rules as the source for generated client-specific rules.
 - Standardized ruleset author/date metadata and EOF markers; removed 16 same-file subdomain rules already covered by parent suffixes and removed policy advice from the P2P ruleset comment.
 - Documented the full ruleset inventory, repository layout, and AI-agent maintenance guidance.
 - Added official Surge documentation references and safeguards against live-profile edits or policy-bearing rules.
@@ -31,6 +31,7 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 ### Fixed
 - Removed a duplicate `t-mobile.com` rule from the US telecom ruleset after syncing the latest upstream update.
 ### Removed
+- Removed obsolete top-level `Surge/` and `exports/` directories and their compatibility files; consumers must update to canonical rules or the new provider URLs.
 
 ## [0.1.0] - 2026-02-02
 ### Added

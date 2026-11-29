@@ -525,56 +525,56 @@ rule-providers:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/apple-intelligence.yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/rules/mihomo/apple-intelligence.yaml
     path: ./rule-providers/apple-intelligence.yaml
     interval: 86400
   finance-flexible:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/finance-flexible.yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/rules/mihomo/finance-flexible.yaml
     path: ./rule-providers/finance-flexible.yaml
     interval: 86400
   finance-telecom-united-states:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/finance-telecom-united-states.yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/rules/mihomo/finance-telecom-united-states.yaml
     path: ./rule-providers/finance-telecom-united-states.yaml
     interval: 86400
   finance-telecom-united-kingdom:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/finance-telecom-united-kingdom.yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/rules/mihomo/finance-telecom-united-kingdom.yaml
     path: ./rule-providers/finance-telecom-united-kingdom.yaml
     interval: 86400
   finance-telecom-germany:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/finance-telecom-germany.yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/rules/mihomo/finance-telecom-germany.yaml
     path: ./rule-providers/finance-telecom-germany.yaml
     interval: 86400
   finance-telecom-hong-kong:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/finance-telecom-hong-kong.yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/rules/mihomo/finance-telecom-hong-kong.yaml
     path: ./rule-providers/finance-telecom-hong-kong.yaml
     interval: 86400
   finance-telecom-canada:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/finance-telecom-canada.yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/rules/mihomo/finance-telecom-canada.yaml
     path: ./rule-providers/finance-telecom-canada.yaml
     interval: 86400
   developer-tools:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/developer-tools.yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/rules/mihomo/developer-tools.yaml
     path: ./rule-providers/developer-tools.yaml
     interval: 86400
   bm-apple-news:

@@ -84,23 +84,17 @@ For financial and risk-sensitive platforms, this project **strongly recommends**
 ├── .github/workflows/validate-rules.yml  # Ruleset CI
 ├── rules/                                # Canonical, client-independent domain rules
 │   ├── sources/                          # Evidence for newly researched domains
-│   └── *.list                            # Lowercase kebab-case source lists
+│   ├── *.list                            # Canonical lowercase kebab-case sources
+│   └── mihomo/*.yaml                     # Generated Mihomo providers
 ├── clients/
-│   ├── surge/                            # Canonical Surge profile and conventions
-│   ├── shadowrocket/                     # Profile and generated rules/
-│   ├── mihomo/                           # Profile and generated rules/
+│   ├── surge/                            # Sanitized Surge profile and conventions
+│   ├── shadowrocket/                     # Sanitized Shadowrocket profile
+│   ├── mihomo/                           # Sanitized Mihomo profile
 │   └── README.md                         # Client support and conversion limits
-├── Surge/
-│   ├── conf/                             # Generated legacy profile compatibility path
-│   └── rules/                            # Generated legacy RAW ruleset aliases
 ├── scripts/
 │   ├── validate_rulesets.py              # Canonical rules validation
-│   ├── export_rulesets.py                # Client outputs and legacy aliases
-│   └── generate_profiles.py              # Legacy Surge profile compatibility copy
-├── exports/
-│   ├── Shadowrocket/                     # Generated compatibility RAW URLs
-│   └── Clash/                            # Generated compatibility RAW URLs
-├── tests/                                # Validator and exporter regression tests
+│   └── generate_mihomo_rules.py          # Generated Mihomo provider files
+├── tests/                                # Validator and generator regression tests
 ├── AGENTS.md                             # Repository-specific AI agent guidance
 ├── CHANGELOG.md
 └── README.md
@@ -123,21 +117,19 @@ kebab-case and avoid client-specific prefixes:
 
 Each ruleset is **self-contained** and intended to be referenced from a client
 profile. It matches traffic only; routing policy remains in the consumer's
-configuration. The old `Surge/rules/` URLs and old generated export filenames
-remain available as generated compatibility aliases.
+configuration. Shadowrocket consumes canonical `.list` files directly;
+Mihomo provider YAML files are generated under `rules/mihomo/`.
 
 ---
 
 ## 📱 Other clients / 其他客户端
 
 `rules/` is the canonical, policy-free domain source. Client profiles are
-organized in parallel under [`clients/`](./clients/), with rule-only generated
-outputs kept in each client's `rules/` directory. The top-level `exports/`
-contains generated compatibility copies for existing public RAW URLs. See
+organized in parallel under [`clients/`](./clients/), with Mihomo provider
+output kept under [`rules/mihomo/`](./rules/mihomo/). See
 [`clients/README.md`](./clients/README.md) for the repository layout and the
-process for adding another client. Run `python3 scripts/export_rulesets.py`
-to regenerate client outputs and compatibility URLs; CI checks all generated
-files.
+process for adding another client. Run `python3 scripts/generate_mihomo_rules.py`
+to regenerate client outputs; CI checks all generated files.
 
 The generated files contain matching rules only. Assign the desired policy in each client's own profile. For Clash Meta/Mihomo, configure a `classical` rule provider with `format: yaml`, then reference it using that profile's policy:
 
@@ -147,8 +139,8 @@ rule-providers:
     type: http
     behavior: classical
     format: yaml
-    path: ./rules/finance-telecom-united-states.yaml
-    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/main/clients/mihomo/rules/finance-telecom-united-states.yaml
+    path: ./rules/mihomo/finance-telecom-united-states.yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/main/rules/mihomo/finance-telecom-united-states.yaml
     interval: 86400
 rules:
   - RULE-SET,intl-us-finance,US-FIN
@@ -187,13 +179,11 @@ jurisdiction from the browser session.
 
 ### Configuration template / 配置模板
 
-[`clients/surge/Ticket.conf`](./clients/surge/Ticket.conf) is the canonical
-reusable Surge profile; [`Surge/conf/Ticket.conf`](./Surge/conf/Ticket.conf)
-is a generated compatibility copy. The profile contains only commented
-personal-node placeholders and an example subscription URL. Replace those
-values only in a local, untracked profile; never commit proxy credentials,
-subscription URLs, local IP addresses, Host mappings, MITM certificates, or CA
-passphrases.
+[`clients/surge/Ticket.conf`](./clients/surge/Ticket.conf) is the reusable
+Surge profile. It contains only commented personal-node placeholders and an
+example subscription URL. Replace those values only in a local, untracked
+profile; never commit proxy credentials, subscription URLs, local IP
+addresses, Host mappings, MITM certificates, or CA passphrases.
 
 ---
 
@@ -241,16 +231,15 @@ Before submitting a ruleset change, run the dependency-free static check:
 ```sh
 python3 -m unittest discover -s tests -v
 python3 scripts/validate_rulesets.py
-python3 scripts/export_rulesets.py --check
+python3 scripts/generate_mihomo_rules.py --check
 ```
 
 Both checks are also run by GitHub Actions for changes to rulesets, tests, or the validator. The validator rejects malformed metadata, unsupported rule types, invalid domains, policy-bearing lines, and duplicate domains. Parent/child suffix overlaps are reported for manual review because some may be intentional. It is not a substitute for checking official service evidence or testing a ruleset in Surge.
 
 The `.list` files in `rules/` are the canonical, policy-free domain data. Other
-clients can be supported with generated adapters (for example, provider/YAML
-exports), but each client format must be verified independently; do not
-maintain copied lists by hand or embed routing policies in the canonical
-files.
+clients can be supported with generated adapters under `rules/`, but each
+client format must be verified independently; do not maintain copied lists by
+hand or embed routing policies in the canonical files.
 
 Repository-specific instructions for AI agents and contributors are maintained in [`AGENTS.md`](./AGENTS.md). Tracked Surge configuration conventions are documented in [`clients/surge/README.md`](./clients/surge/README.md).
 For Surge syntax, agents should consult the official [LLM documentation index](https://nssurge.com/llms.txt) and the specific current documentation it references. Live profile syncing, symlink creation, and automatic reload/deployment are intentionally outside this repository's maintenance workflow.

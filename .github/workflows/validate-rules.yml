@@ -1,12 +1,9 @@
-name: Validate Surge rulesets
+name: Validate canonical rulesets and client profiles
 
 on:
   push:
     paths:
       - "rules/**"
-      - "Surge/rules/**"
-      - "Surge/conf/**"
-      - "exports/**"
       - "clients/**"
       - "README.md"
       - "AGENTS.md"
@@ -16,9 +13,6 @@ on:
   pull_request:
     paths:
       - "rules/**"
-      - "Surge/rules/**"
-      - "Surge/conf/**"
-      - "exports/**"
       - "clients/**"
       - "README.md"
       - "AGENTS.md"
@@ -41,7 +35,5 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Validate rulesets
         run: python3 scripts/validate_rulesets.py
-      - name: Check client rules and compatibility aliases
-        run: python3 scripts/export_rulesets.py --check
-      - name: Check legacy profile compatibility copy
-        run: python3 scripts/generate_profiles.py --check
+      - name: Check generated Mihomo providers
+        run: python3 scripts/generate_mihomo_rules.py --check

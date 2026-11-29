@@ -8,13 +8,12 @@ Client formats and routing policies do not belong here.
 Use the metadata and domain-matching conventions in [`AGENTS.md`](../AGENTS.md).
 New financial-service evidence belongs in [`sources/`](./sources/).
 
-## Public path migration
+## Client outputs
 
-Existing profiles may still fetch rules from `Surge/rules/` or use the old
-filenames in `exports/`. Those paths are generated compatibility aliases;
-update consumers to the canonical `rules/` URLs and new filenames when
-convenient. Do not edit compatibility files directly. The exporter keeps them
-synchronized until a separately announced breaking-change decision.
+Client-specific files stay under `rules/`: Shadowrocket consumes canonical
+`.list` files directly, and Mihomo YAML providers are generated in `mihomo/`.
+Update consumers to these paths; the former top-level `Surge/` and `exports/`
+paths have been removed.
 
-Run `python3 scripts/export_rulesets.py` after changing rules to refresh client
-outputs and compatibility aliases. CI verifies the generated files.
+Run `python3 scripts/generate_mihomo_rules.py` after changing rules to refresh
+providers. CI verifies all generated files.
