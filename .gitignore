@@ -5,6 +5,3 @@ __pycache__/
 
 # Local agent task tracking; keep these files out of Git.
 /.agent-state/
-/TODOlist.md
-/todotemp.md
-/done.md
