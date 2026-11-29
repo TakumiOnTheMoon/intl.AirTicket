@@ -82,6 +82,8 @@ For financial and risk-sensitive platforms, this project **strongly recommends**
 ```text
 .
 ├── .github/workflows/validate-rules.yml  # Ruleset CI
+├── clients/
+│   └── README.md                         # Multi-client layout and adapter guide
 ├── scripts/
 │   ├── validate_rulesets.py             # Canonical rules validation
 │   └── export_rulesets.py               # Generated client formats
@@ -119,7 +121,7 @@ Each ruleset is **self-contained** and intended to be referenced from a Surge pr
 
 ## 📱 Other clients / 其他客户端
 
-`Surge/rules/` remains the canonical, policy-free domain source. Following the per-client publishing pattern used by [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule), run `python3 scripts/export_rulesets.py` to generate Shadowrocket `.list` files and Mihomo/Clash Meta YAML rule providers under `exports/`; CI checks that generated output stays synchronized.
+`Surge/rules/` remains the canonical, policy-free domain source, and its public paths are kept stable for existing consumers. Shadowrocket and Mihomo/Clash Meta outputs are already generated from those sources. See [`clients/README.md`](./clients/README.md) for the repository layout and the process for adding another client. Run `python3 scripts/export_rulesets.py` to regenerate the client outputs under `exports/`; CI checks that generated output stays synchronized.
 
 The generated files contain matching rules only. Assign the desired policy in each client's own profile. For Clash Meta/Mihomo, configure a `classical` rule provider with `format: yaml`, then reference it using that profile's policy:
 
