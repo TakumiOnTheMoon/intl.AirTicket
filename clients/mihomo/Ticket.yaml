@@ -1,0 +1,804 @@
+# Mihomo / Clash Meta profile adapted from clients/surge/Ticket.conf.
+# Replace the placeholder proxy subscription URL with a Clash-compatible feed.
+# This public template intentionally contains no credentials or private nodes.
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: true
+profile:
+  store-selected: true
+
+dns:
+  enable: true
+  ipv6: true
+  enhanced-mode: redir-host
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+    - 119.6.6.6
+  nameserver:
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.1/dns-query
+  hosts:
+    dns.alidns.com: 223.5.5.5
+
+proxy-providers:
+  airport:
+    type: http
+    url: https://example.com/your-clash-compatible-subscription
+    path: ./proxy-providers/airport.yaml
+    interval: 86400
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+      timeout: 5000
+
+proxy-groups:
+  - name: "🍃 Direct"
+    type: select
+    proxies:
+      - DIRECT
+  - name: "🛑 Reject"
+    type: select
+    proxies:
+      - REJECT
+  - name: "✈️ Airport"
+    type: select
+    use:
+      - airport
+    filter: ".+"
+  - name: "🇭🇰 HK_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇭🇰)|(香港)|(Hong)|(HK)"
+  - name: "🇺🇸 US_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇺🇸)|(美国)|(States)|(US)"
+  - name: "🇯🇵 JP_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇯🇵)|(日本)|(Japan)|(JP)"
+  - name: "🇨🇳 TW_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇨🇳)|(台湾)|(Taiwan)|(TW)"
+  - name: "🇸🇬 SG_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇸🇬)|(新加坡)|(Singapore)|(SG)"
+  - name: "🇰🇷 KR_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇰🇷)|(韩国)|(Korea)|(KR)"
+  - name: "🇲🇾 MY_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇲🇾)|(马来西亚)|(Malaysia)|(MY)"
+  - name: "🇬🇧 UK_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇬🇧)|(英国)|(United_Kingdom)|(UK)"
+  - name: "🇩🇪 DE_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇩🇪)|(德国)|(Germany)|(DE)"
+  - name: "🇫🇷 FR_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇫🇷)|(法国)|(France)|(FR)"
+  - name: "🇦🇺 AU_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇦🇺)|(澳大利亚)|(Australia)|(AU)"
+  - name: "🇨🇦 CA_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇨🇦)|(加拿大)|(Canada)|(CA)"
+  - name: "🇮🇳 IN_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇮🇳)|(印度)|(India)|(IN)"
+  - name: "🇹🇷 TR_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇹🇷)|(土耳其)|(Turkey)|(TR)"
+  - name: "🇻🇳 VN_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇻🇳)|(越南)|(Vietnam)|(VN)"
+  - name: "🇮🇩 ID_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇮🇩)|(印度尼西亚)|(Indonesia)|(ID)"
+  - name: "🇹🇭 TH_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇹🇭)|(泰国)|(Thailand)|(TH)"
+  - name: "🇮🇪 IE_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇮🇪)|(爱尔兰)|(Ireland)"
+  - name: "🇦🇷 AR_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇦🇷)|(阿根廷)|(Argentina)|(AR)"
+  - name: "🇵🇭 PH_Nodes"
+    type: select
+    use:
+      - airport
+    filter: "(🇵🇭)|(菲律宾)|(Philippines)"
+  - name: "🚀 Proxy"
+    type: select
+    proxies:
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+      - "🇰🇷 KR_Nodes"
+      - "🇲🇾 MY_Nodes"
+      - "🇬🇧 UK_Nodes"
+      - "🇩🇪 DE_Nodes"
+      - "🇫🇷 FR_Nodes"
+      - "🇦🇺 AU_Nodes"
+      - "🇨🇦 CA_Nodes"
+      - "🇮🇳 IN_Nodes"
+      - "🇹🇷 TR_Nodes"
+      - "🇻🇳 VN_Nodes"
+      - "🇮🇩 ID_Nodes"
+      - "🇹🇭 TH_Nodes"
+      - "🇮🇪 IE_Nodes"
+      - "🇦🇷 AR_Nodes"
+      - "🇵🇭 PH_Nodes"
+      - "✈️ Airport"
+  - name: "🍂 Domestic"
+    type: select
+    proxies:
+      - "🍃 Direct"
+      - "🚀 Proxy"
+  - name: "💿 Download"
+    type: select
+    proxies:
+      - "🍃 Direct"
+      - "🚀 Proxy"
+  - name: "🐟 Others"
+    type: select
+    proxies:
+      - "🍃 Direct"
+      - "🚀 Proxy"
+  - name: "💥 Advertising"
+    type: select
+    proxies:
+      - "🛑 Reject"
+  - name: "🧭 Flexible"
+    type: select
+    proxies:
+      - "🚀 Proxy"
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇨🇦 CA_Nodes"
+      - "🇬🇧 UK_Nodes"
+      - "🇩🇪 DE_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+  - name: "☁️ Google"
+    type: select
+    proxies:
+      - "🚀 Proxy"
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+  - name: "🍎 Apple"
+    type: select
+    proxies:
+      - "🍃 Direct"
+      - "🚀 Proxy"
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+  - name: "🍎 AppleGlobal"
+    type: select
+    proxies:
+      - "🍃 Direct"
+      - "🚀 Proxy"
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+  - name: "🌐 CDN"
+    type: select
+    proxies:
+      - "🍃 Direct"
+      - "🚀 Proxy"
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+      - "✈️ Airport"
+  - name: "📲 Telegram"
+    type: select
+    proxies:
+      - "🚀 Proxy"
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+  - name: "🎬 Netflix"
+    type: select
+    proxies:
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+  - name: "🎬 Disney"
+    type: select
+    proxies:
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+  - name: "📺 Youtube"
+    type: select
+    proxies:
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+  - name: "📺 Bilibili"
+    type: select
+    proxies:
+      - "🍃 Direct"
+      - "🇭🇰 HK_Nodes"
+      - "🇨🇳 TW_Nodes"
+  - name: "🎥 GlobalMedia"
+    type: select
+    proxies:
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+  - name: "🎥 ChinaMedia"
+    type: select
+    proxies:
+      - "🍃 Direct"
+      - "🇭🇰 HK_Nodes"
+  - name: "Ⓜ️ Microsoft"
+    type: select
+    proxies:
+      - "🍃 Direct"
+      - "🚀 Proxy"
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+  - name: "🎮 Nintendo"
+    type: select
+    proxies:
+      - "🍃 Direct"
+      - "🚀 Proxy"
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+      - "🇯🇵 JPIPOnly"
+  - name: "🎮 Epic"
+    type: select
+    proxies:
+      - "🍃 Direct"
+      - "🚀 Proxy"
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+  - name: "🎮 Steam"
+    type: select
+    proxies:
+      - "🍃 Direct"
+      - "🚀 Proxy"
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+  - name: "🎮 Game"
+    type: select
+    proxies:
+      - "🍃 Direct"
+      - "🚀 Proxy"
+      - "🧭 Flexible"
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+      - "🇰🇷 KR_Nodes"
+      - "🇲🇾 MY_Nodes"
+      - "🇬🇧 UK_Nodes"
+      - "🇩🇪 DE_Nodes"
+      - "🇫🇷 FR_Nodes"
+      - "🇦🇺 AU_Nodes"
+      - "🇨🇦 CA_Nodes"
+      - "🇮🇳 IN_Nodes"
+      - "🇹🇷 TR_Nodes"
+      - "🇻🇳 VN_Nodes"
+      - "🇮🇩 ID_Nodes"
+      - "🇹🇭 TH_Nodes"
+      - "🇮🇪 IE_Nodes"
+      - "🇦🇷 AR_Nodes"
+      - "🇵🇭 PH_Nodes"
+  - name: "🤖 Intelligence"
+    type: select
+    proxies:
+      - "🚀 Proxy"
+      - "🧭 Flexible"
+      - "🇭🇰 HK_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+      - "🇰🇷 KR_Nodes"
+      - "🇲🇾 MY_Nodes"
+      - "🇬🇧 UK_Nodes"
+      - "🇩🇪 DE_Nodes"
+      - "🇫🇷 FR_Nodes"
+      - "🇦🇺 AU_Nodes"
+      - "🇨🇦 CA_Nodes"
+      - "🇮🇳 IN_Nodes"
+      - "🇹🇷 TR_Nodes"
+      - "🇻🇳 VN_Nodes"
+      - "🇮🇩 ID_Nodes"
+      - "🇹🇭 TH_Nodes"
+      - "🇮🇪 IE_Nodes"
+      - "🇦🇷 AR_Nodes"
+      - "🇵🇭 PH_Nodes"
+  - name: "📱 Tiktok"
+    type: select
+    proxies:
+      - "🚀 Proxy"
+      - "🇹🇭 TH_Nodes"
+      - "🇺🇸 US_Nodes"
+      - "🇯🇵 JP_Nodes"
+      - "🇨🇳 TW_Nodes"
+      - "🇸🇬 SG_Nodes"
+      - "🇰🇷 KR_Nodes"
+      - "🇲🇾 MY_Nodes"
+      - "🇯🇵 JPIPOnly"
+  - name: "🇺🇸 USIPOnly"
+    type: select
+    proxies:
+      - "🇺🇸 US_Nodes"
+  - name: "🇭🇰 HKIPOnly"
+    type: select
+    proxies:
+      - "🇭🇰 HK_Nodes"
+  - name: "🇩🇪 DEIPOnly"
+    type: select
+    proxies:
+      - "🇩🇪 DE_Nodes"
+  - name: "🇬🇧 UKIPOnly"
+    type: select
+    proxies:
+      - "🇬🇧 UK_Nodes"
+  - name: "🇯🇵 JPIPOnly"
+    type: select
+    proxies:
+      - "🇯🇵 JP_Nodes"
+
+rule-providers:
+  skk-direct:
+    type: http
+    behavior: classical
+    format: text
+    url: https://ruleset.skk.moe/List/non_ip/direct.conf
+    path: ./rule-providers/skk-direct.conf
+    interval: 86400
+  skk-domestic:
+    type: http
+    behavior: classical
+    format: text
+    url: https://ruleset.skk.moe/List/non_ip/domestic.conf
+    path: ./rule-providers/skk-domestic.conf
+    interval: 86400
+  skk-reject-domains:
+    type: http
+    behavior: domain
+    format: text
+    url: https://ruleset.skk.moe/List/domainset/reject.conf
+    path: ./rule-providers/skk-reject-domains.conf
+    interval: 86400
+  skk-reject-no-drop:
+    type: http
+    behavior: classical
+    format: text
+    url: https://ruleset.skk.moe/List/non_ip/reject-no-drop.conf
+    path: ./rule-providers/skk-reject-no-drop.conf
+    interval: 86400
+  skk-reject-drop:
+    type: http
+    behavior: classical
+    format: text
+    url: https://ruleset.skk.moe/List/non_ip/reject-drop.conf
+    path: ./rule-providers/skk-reject-drop.conf
+    interval: 86400
+  skk-apple-cn:
+    type: http
+    behavior: classical
+    format: text
+    url: https://ruleset.skk.moe/List/non_ip/apple_cn.conf
+    path: ./rule-providers/skk-apple-cn.conf
+    interval: 86400
+  skk-apple-cdn:
+    type: http
+    behavior: classical
+    format: text
+    url: https://ruleset.skk.moe/List/non_ip/apple_cdn.conf
+    path: ./rule-providers/skk-apple-cdn.conf
+    interval: 86400
+  skk-apple-services:
+    type: http
+    behavior: classical
+    format: text
+    url: https://ruleset.skk.moe/List/non_ip/apple_services.conf
+    path: ./rule-providers/skk-apple-services.conf
+    interval: 86400
+  skk-speedtest:
+    type: http
+    behavior: domain
+    format: text
+    url: https://ruleset.skk.moe/List/domainset/speedtest.conf
+    path: ./rule-providers/skk-speedtest.conf
+    interval: 86400
+  skk-cdn-domains:
+    type: http
+    behavior: domain
+    format: text
+    url: https://ruleset.skk.moe/List/domainset/cdn.conf
+    path: ./rule-providers/skk-cdn-domains.conf
+    interval: 86400
+  skk-cdn:
+    type: http
+    behavior: classical
+    format: text
+    url: https://ruleset.skk.moe/List/non_ip/cdn.conf
+    path: ./rule-providers/skk-cdn.conf
+    interval: 86400
+  skk-ai:
+    type: http
+    behavior: classical
+    format: text
+    url: https://ruleset.skk.moe/List/non_ip/ai.conf
+    path: ./rule-providers/skk-ai.conf
+    interval: 86400
+  skk-download-domains:
+    type: http
+    behavior: domain
+    format: text
+    url: https://ruleset.skk.moe/List/domainset/download.conf
+    path: ./rule-providers/skk-download-domains.conf
+    interval: 86400
+  skk-download:
+    type: http
+    behavior: classical
+    format: text
+    url: https://ruleset.skk.moe/List/non_ip/download.conf
+    path: ./rule-providers/skk-download.conf
+    interval: 86400
+  apple-intelligence:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/apple-intelligence.yaml
+    path: ./rule-providers/apple-intelligence.yaml
+    interval: 86400
+  finance-flexible:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/finance-flexible.yaml
+    path: ./rule-providers/finance-flexible.yaml
+    interval: 86400
+  finance-telecom-united-states:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/finance-telecom-united-states.yaml
+    path: ./rule-providers/finance-telecom-united-states.yaml
+    interval: 86400
+  finance-telecom-united-kingdom:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/finance-telecom-united-kingdom.yaml
+    path: ./rule-providers/finance-telecom-united-kingdom.yaml
+    interval: 86400
+  finance-telecom-germany:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/finance-telecom-germany.yaml
+    path: ./rule-providers/finance-telecom-germany.yaml
+    interval: 86400
+  finance-telecom-hong-kong:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/finance-telecom-hong-kong.yaml
+    path: ./rule-providers/finance-telecom-hong-kong.yaml
+    interval: 86400
+  finance-telecom-canada:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/finance-telecom-canada.yaml
+    path: ./rule-providers/finance-telecom-canada.yaml
+    interval: 86400
+  developer-tools:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/clients/mihomo/rules/developer-tools.yaml
+    path: ./rule-providers/developer-tools.yaml
+    interval: 86400
+  bm-apple-news:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleNews/AppleNews.yaml
+    path: ./rule-providers/bm-apple-news.yaml
+    interval: 86400
+  bm-apple-tv:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleTV/AppleTV.yaml
+    path: ./rule-providers/bm-apple-tv.yaml
+    interval: 86400
+  bm-apple-music:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleMusic/AppleMusic.yaml
+    path: ./rule-providers/bm-apple-music.yaml
+    interval: 86400
+  bm-icloud:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/iCloud/iCloud.yaml
+    path: ./rule-providers/bm-icloud.yaml
+    interval: 86400
+  bm-apple-dev:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleDev/AppleDev.yaml
+    path: ./rule-providers/bm-apple-dev.yaml
+    interval: 86400
+  bm-apple-firmware:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleFirmware/AppleFirmware.yaml
+    path: ./rule-providers/bm-apple-firmware.yaml
+    interval: 86400
+  bm-apple:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple_No_Resolve.yaml
+    path: ./rule-providers/bm-apple.yaml
+    interval: 86400
+  bm-microsoft:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Microsoft/Microsoft.yaml
+    path: ./rule-providers/bm-microsoft.yaml
+    interval: 86400
+  bm-telegram:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.yaml
+    path: ./rule-providers/bm-telegram.yaml
+    interval: 86400
+  bm-tiktok:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.yaml
+    path: ./rule-providers/bm-tiktok.yaml
+    interval: 86400
+  bm-epic:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Epic/Epic.yaml
+    path: ./rule-providers/bm-epic.yaml
+    interval: 86400
+  bm-sony:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Sony/Sony.yaml
+    path: ./rule-providers/bm-sony.yaml
+    interval: 86400
+  bm-steam:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Steam/Steam.yaml
+    path: ./rule-providers/bm-steam.yaml
+    interval: 86400
+  bm-nintendo:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Nintendo/Nintendo.yaml
+    path: ./rule-providers/bm-nintendo.yaml
+    interval: 86400
+  bm-youtube:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.yaml
+    path: ./rule-providers/bm-youtube.yaml
+    interval: 86400
+  bm-netflix:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix.yaml
+    path: ./rule-providers/bm-netflix.yaml
+    interval: 86400
+  bm-disney:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Disney/Disney.yaml
+    path: ./rule-providers/bm-disney.yaml
+    interval: 86400
+  bm-bilibili:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BiliBili/BiliBili.yaml
+    path: ./rule-providers/bm-bilibili.yaml
+    interval: 86400
+  bm-china-media:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaMedia/ChinaMedia.yaml
+    path: ./rule-providers/bm-china-media.yaml
+    interval: 86400
+  bm-global-media:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GlobalMedia/GlobalMedia_No_Resolve.yaml
+    path: ./rule-providers/bm-global-media.yaml
+    interval: 86400
+  bm-google:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.yaml
+    path: ./rule-providers/bm-google.yaml
+    interval: 86400
+  bm-proxy:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Proxy/Proxy_No_Resolve.yaml
+    path: ./rule-providers/bm-proxy.yaml
+    interval: 86400
+  bm-china-max:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaMax/ChinaMax_No_Resolve.yaml
+    path: ./rule-providers/bm-china-max.yaml
+    interval: 86400
+
+rules:
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR6,::1/128,DIRECT,no-resolve
+  - IP-CIDR6,fc00::/7,DIRECT,no-resolve
+  - IP-CIDR6,fe80::/10,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN,captive.apple.com,DIRECT
+  - RULE-SET,skk-direct,🍃 Direct
+  - RULE-SET,skk-domestic,🍃 Direct
+  - RULE-SET,skk-reject-domains,💥 Advertising
+  - RULE-SET,skk-reject-no-drop,REJECT
+  - RULE-SET,skk-reject-drop,REJECT
+  - RULE-SET,apple-intelligence,🍎 AppleGlobal
+  - RULE-SET,bm-apple-news,🍎 AppleGlobal
+  - RULE-SET,bm-apple-tv,🍎 AppleGlobal
+  - RULE-SET,bm-apple-music,🍎 Apple
+  - RULE-SET,bm-icloud,🍎 Apple
+  - RULE-SET,bm-apple-dev,🍎 Apple
+  - RULE-SET,bm-apple-firmware,🍎 Apple
+  - RULE-SET,skk-apple-cn,🍎 Apple
+  - RULE-SET,skk-apple-cdn,🍎 Apple
+  - RULE-SET,skk-apple-services,🍎 Apple
+  - RULE-SET,bm-apple,🍎 Apple
+  - RULE-SET,finance-flexible,🧭 Flexible
+  - RULE-SET,finance-telecom-united-states,🇺🇸 USIPOnly
+  - RULE-SET,finance-telecom-united-kingdom,🇬🇧 UKIPOnly
+  - RULE-SET,finance-telecom-germany,🇩🇪 DEIPOnly
+  - RULE-SET,finance-telecom-hong-kong,🇭🇰 HKIPOnly
+  - RULE-SET,finance-telecom-canada,🇨🇦 CA_Nodes
+  - RULE-SET,skk-speedtest,🍂 Domestic
+  - RULE-SET,developer-tools,🧭 Flexible
+  - AND,((RULE-SET,skk-cdn-domains),(GEOIP,CN,no-resolve)),🍂 Domestic
+  - AND,((RULE-SET,skk-cdn),(GEOIP,CN,no-resolve)),🍂 Domestic
+  - AND,((DOMAIN-SUFFIX,googlevideo.com),(GEOIP,CN,no-resolve)),🍂 Domestic
+  - RULE-SET,skk-cdn-domains,🌐 CDN
+  - RULE-SET,skk-cdn,🌐 CDN
+  - RULE-SET,skk-ai,🤖 Intelligence
+  - RULE-SET,bm-microsoft,Ⓜ️ Microsoft
+  - RULE-SET,skk-download-domains,💿 Download
+  - RULE-SET,skk-download,💿 Download
+  - DST-PORT,6881-6999,💿 Download
+  - RULE-SET,bm-telegram,📲 Telegram
+  - RULE-SET,bm-tiktok,📱 Tiktok
+  - RULE-SET,bm-epic,🎮 Epic
+  - RULE-SET,bm-sony,🎮 Game
+  - RULE-SET,bm-steam,🎮 Steam
+  - RULE-SET,bm-nintendo,🎮 Nintendo
+  - RULE-SET,bm-youtube,📺 Youtube
+  - RULE-SET,bm-netflix,🎬 Netflix
+  - RULE-SET,bm-disney,🎬 Disney
+  - RULE-SET,bm-bilibili,📺 Bilibili
+  - RULE-SET,bm-china-media,🎥 ChinaMedia
+  - RULE-SET,bm-global-media,🎥 GlobalMedia
+  - RULE-SET,bm-google,☁️ Google
+  - RULE-SET,bm-proxy,🚀 Proxy
+  - GEOIP,CN,🍂 Domestic,no-resolve
+  - RULE-SET,bm-china-max,🍂 Domestic
+  - MATCH,🐟 Others

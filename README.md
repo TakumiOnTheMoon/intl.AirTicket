@@ -85,17 +85,21 @@ For financial and risk-sensitive platforms, this project **strongly recommends**
 ├── rules/                                # Canonical, client-independent domain rules
 │   ├── sources/                          # Evidence for newly researched domains
 │   └── *.list                            # Lowercase kebab-case source lists
-├── Surge/
-│   ├── conf/Ticket.conf                  # Reusable Surge example profile
-│   └── rules/                            # Generated legacy RAW URL aliases
 ├── clients/
-│   └── README.md                         # Client format and adapter guide
+│   ├── surge/                            # Canonical Surge profile and conventions
+│   ├── shadowrocket/                     # Profile and generated rules/
+│   ├── mihomo/                           # Profile and generated rules/
+│   └── README.md                         # Client support and conversion limits
+├── Surge/
+│   ├── conf/                             # Generated legacy profile compatibility path
+│   └── rules/                            # Generated legacy RAW ruleset aliases
 ├── scripts/
-│   ├── validate_rulesets.py             # Canonical rules validation
-│   └── export_rulesets.py               # Client outputs and legacy aliases
+│   ├── validate_rulesets.py              # Canonical rules validation
+│   ├── export_rulesets.py                # Client outputs and legacy aliases
+│   └── generate_profiles.py              # Legacy Surge profile compatibility copy
 ├── exports/
-│   ├── Shadowrocket/                     # Generated rule lists
-│   └── Clash/                            # Generated Mihomo/Clash Meta providers
+│   ├── Shadowrocket/                     # Generated compatibility RAW URLs
+│   └── Clash/                            # Generated compatibility RAW URLs
 ├── tests/                                # Validator and exporter regression tests
 ├── AGENTS.md                             # Repository-specific AI agent guidance
 ├── CHANGELOG.md
@@ -120,18 +124,20 @@ kebab-case and avoid client-specific prefixes:
 Each ruleset is **self-contained** and intended to be referenced from a client
 profile. It matches traffic only; routing policy remains in the consumer's
 configuration. The old `Surge/rules/` URLs and old generated export filenames
-remain available as generated compatibility aliases during migration.
+remain available as generated compatibility aliases.
 
 ---
 
 ## 📱 Other clients / 其他客户端
 
-`rules/` is the canonical, policy-free domain source. Surge, Shadowrocket, and
-Mihomo/Clash Meta use generated or compatible client formats. See
+`rules/` is the canonical, policy-free domain source. Client profiles are
+organized in parallel under [`clients/`](./clients/), with rule-only generated
+outputs kept in each client's `rules/` directory. The top-level `exports/`
+contains generated compatibility copies for existing public RAW URLs. See
 [`clients/README.md`](./clients/README.md) for the repository layout and the
 process for adding another client. Run `python3 scripts/export_rulesets.py`
-to regenerate outputs under `exports/` and keep legacy URLs synchronized;
-CI checks all generated files.
+to regenerate client outputs and compatibility URLs; CI checks all generated
+files.
 
 The generated files contain matching rules only. Assign the desired policy in each client's own profile. For Clash Meta/Mihomo, configure a `classical` rule provider with `format: yaml`, then reference it using that profile's policy:
 
@@ -142,13 +148,15 @@ rule-providers:
     behavior: classical
     format: yaml
     path: ./rules/finance-telecom-united-states.yaml
-    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/main/exports/Clash/finance-telecom-united-states.yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/main/clients/mihomo/rules/finance-telecom-united-states.yaml
     interval: 86400
 rules:
   - RULE-SET,intl-us-finance,US-FIN
 ```
 
-In Shadowrocket, import the generated list as a `RULE-SET` and assign its policy in the Shadowrocket profile. App-level import testing has not been run in this repository; treat the exports as format targets until verified in the specific client/version you use. Legacy Clash variants may require a different provider format.
+The complete example profiles are [`clients/shadowrocket/Ticket.conf`](./clients/shadowrocket/Ticket.conf) and [`clients/mihomo/Ticket.yaml`](./clients/mihomo/Ticket.yaml). They use the policy groups and routing order from the sanitized Surge profile where the target client supports equivalent behavior. Replace/import a client-compatible proxy subscription locally; the public templates intentionally contain placeholders only.
+
+The conversions are not perfectly equivalent: Mihomo uses `MATCH` in place of Surge's `FINAL,...,dns-failed`, maps both reject variants to `REJECT`, and cannot express the rule-set-scoped DNS override in the example. Surge `smart` groups become manual, regex-filtered selectors. Neither client profile has been imported in its app here; see [`clients/README.md`](./clients/README.md) for limitations.
 
 For finance-domain expansion, add the source and ownership assessment to
 [`rules/sources/README.md`](./rules/sources/README.md). Existing rule entries
@@ -179,7 +187,13 @@ jurisdiction from the browser session.
 
 ### Configuration template / 配置模板
 
-`Surge/conf/Ticket.conf` is a reusable example profile. It deliberately contains only commented personal-node placeholders and an example subscription URL. Replace those values only in a local, untracked profile; never commit proxy credentials, subscription URLs, local IP addresses, Host mappings, MITM certificates, or CA passphrases.
+[`clients/surge/Ticket.conf`](./clients/surge/Ticket.conf) is the canonical
+reusable Surge profile; [`Surge/conf/Ticket.conf`](./Surge/conf/Ticket.conf)
+is a generated compatibility copy. The profile contains only commented
+personal-node placeholders and an example subscription URL. Replace those
+values only in a local, untracked profile; never commit proxy credentials,
+subscription URLs, local IP addresses, Host mappings, MITM certificates, or CA
+passphrases.
 
 ---
 
@@ -238,7 +252,7 @@ exports), but each client format must be verified independently; do not
 maintain copied lists by hand or embed routing policies in the canonical
 files.
 
-Repository-specific instructions for AI agents and contributors are maintained in [`AGENTS.md`](./AGENTS.md). Tracked Surge configuration conventions are documented in [`Surge/conf/README.md`](./Surge/conf/README.md).
+Repository-specific instructions for AI agents and contributors are maintained in [`AGENTS.md`](./AGENTS.md). Tracked Surge configuration conventions are documented in [`clients/surge/README.md`](./clients/surge/README.md).
 For Surge syntax, agents should consult the official [LLM documentation index](https://nssurge.com/llms.txt) and the specific current documentation it references. Live profile syncing, symlink creation, and automatic reload/deployment are intentionally outside this repository's maintenance workflow.
 
 Example / 示例:

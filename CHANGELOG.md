@@ -9,6 +9,8 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 - Added a dependency-free ruleset validator and GitHub Actions check for syntax, metadata, duplicates, tests, and generated client exports.
 - Added unit tests for validation/export behavior and generated Shadowrocket and Mihomo/Clash Meta rule-provider formats.
 ### Changed
+- Organized client profiles in parallel `clients/surge`, `clients/shadowrocket`, and `clients/mihomo` directories; retained the old Surge profile path as a generated compatibility copy.
+- Added sanitized Shadowrocket and Mihomo/Clash Meta profile templates based on the Surge example, with documented client-specific routing and DNS limitations.
 - Moved canonical rules and their evidence guide into the client-independent `rules/` directory, adopted lowercase kebab-case filenames, and kept old RAW paths as generated compatibility aliases.
 - Updated the Surge example and client documentation to use the canonical rule paths.
 - Updated the sanitized Surge template with current DNS/DoH, Apple service, CDN GeoIP, and `no-resolve` settings; documented the stable multi-client source/export layout.

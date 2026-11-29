@@ -17,8 +17,7 @@ from validate_rulesets import (
 
 
 EXPORTS_DIR = ROOT / "exports"
-SHADOWROCKET_DIR = EXPORTS_DIR / "Shadowrocket"
-CLASH_DIR = EXPORTS_DIR / "Clash"
+CLIENTS_DIR = ROOT / "clients"
 
 
 def active_rules(content: str) -> list[str]:
@@ -47,6 +46,10 @@ def render_legacy_ruleset(source_path: Path, content: str, source_root: Path) ->
     )
 
 
+def render_export_alias(client_path: str, content: str) -> str:
+    return f"# DEPRECATED: migrate to {client_path}.\n{content}"
+
+
 def render_clash_provider(
     source_path: Path,
     content: str,
@@ -72,6 +75,7 @@ def render_clash_provider(
 def expected_exports(
     source_dir: Path = RULES_DIR,
     output_dir: Path = EXPORTS_DIR,
+    clients_dir: Path = CLIENTS_DIR,
 ) -> dict[Path, str]:
     expected: dict[Path, str] = {}
     source_root = source_dir.parent
@@ -81,11 +85,19 @@ def expected_exports(
     }
     for source_path in sources.values():
         content = source_path.read_text(encoding="utf-8")
-        expected[output_dir / "Shadowrocket" / source_path.name] = render_shadowrocket(
-            source_path, content, source_root
+        shadowrocket_output = render_shadowrocket(source_path, content, source_root)
+        clash_output = render_clash_provider(source_path, content, source_root)
+        expected[
+            clients_dir / "shadowrocket" / "rules" / source_path.name
+        ] = shadowrocket_output
+        expected[
+            clients_dir / "mihomo" / "rules" / f"{source_path.stem}.yaml"
+        ] = clash_output
+        expected[output_dir / "Shadowrocket" / source_path.name] = render_export_alias(
+            f"clients/shadowrocket/rules/{source_path.name}", shadowrocket_output
         )
-        expected[output_dir / "Clash" / f"{source_path.stem}.yaml"] = render_clash_provider(
-            source_path, content, source_root
+        expected[output_dir / "Clash" / f"{source_path.stem}.yaml"] = render_export_alias(
+            f"clients/mihomo/rules/{source_path.stem}.yaml", clash_output
         )
 
     legacy_rules_dir = source_root / "Surge" / "rules"
@@ -97,13 +109,15 @@ def expected_exports(
         expected[legacy_rules_dir / f"{legacy_stem}.list"] = render_legacy_ruleset(
             source_path, content, source_root
         )
-        expected[output_dir / "Shadowrocket" / f"{legacy_stem}.list"] = (
+        expected[output_dir / "Shadowrocket" / f"{legacy_stem}.list"] = render_export_alias(
+            f"clients/shadowrocket/rules/{canonical_stem}.list",
             f"# DEPRECATED: use {canonical_stem}.list.\n"
-            + render_shadowrocket(source_path, content, source_root)
+            + render_shadowrocket(source_path, content, source_root),
         )
-        expected[output_dir / "Clash" / f"{legacy_stem}.yaml"] = (
+        expected[output_dir / "Clash" / f"{legacy_stem}.yaml"] = render_export_alias(
+            f"clients/mihomo/rules/{canonical_stem}.yaml",
             f"# DEPRECATED: use {canonical_stem}.yaml.\n"
-            + render_clash_provider(source_path, content, source_root)
+            + render_clash_provider(source_path, content, source_root),
         )
     return expected
 
@@ -127,8 +141,9 @@ def missing_legacy_sources(source_dir: Path = RULES_DIR) -> list[str]:
 def check_exports(
     source_dir: Path = RULES_DIR,
     output_dir: Path = EXPORTS_DIR,
+    clients_dir: Path = CLIENTS_DIR,
 ) -> list[str]:
-    expected = expected_exports(source_dir, output_dir)
+    expected = expected_exports(source_dir, output_dir, clients_dir)
     errors = [
         f"missing or stale generated file: {display_path(path)}"
         for path, content in expected.items()
@@ -139,6 +154,8 @@ def check_exports(
     expected_paths = set(expected)
     for directory, suffix in (
         (source_dir.parent / "Surge" / "rules", ".list"),
+        (clients_dir / "shadowrocket" / "rules", ".list"),
+        (clients_dir / "mihomo" / "rules", ".yaml"),
         (output_dir / "Shadowrocket", ".list"),
         (output_dir / "Clash", ".yaml"),
     ):
@@ -172,7 +189,7 @@ def main() -> int:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="fail if checked-in client exports do not match canonical rules",
+        help="fail if client outputs and compatibility aliases are stale",
     )
     arguments = parser.parse_args()
 
@@ -182,7 +199,10 @@ def main() -> int:
             print(f"ERROR: {error}", file=sys.stderr)
         if errors:
             return 1
-        print(f"Client exports are current ({len(expected_exports())} files).")
+        print(
+            "Client rules and compatibility aliases are current "
+            f"({len(expected_exports())} files)."
+        )
         return 0
 
     return write_exports()

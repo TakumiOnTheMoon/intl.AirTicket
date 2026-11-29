@@ -1,3 +1,4 @@
+# DEPRECATED: migrate to clients/shadowrocket/rules/apple-locations.list.
 # DEPRECATED: use apple-locations.list.
 # GENERATED FROM: rules/apple-locations.list; edit the canonical source instead.
 #########################################

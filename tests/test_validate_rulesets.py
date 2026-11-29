@@ -1,3 +1,4 @@
+import re
 import sys
 import tempfile
 import unittest
@@ -10,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import validate_rulesets  # noqa: E402
 import export_rulesets  # noqa: E402
+import generate_profiles  # noqa: E402
 
 
 EOF_MARKER = "################## EOF ##################"
@@ -141,7 +143,7 @@ class RulesetExportTests(unittest.TestCase):
                 clear=True,
             ):
                 expected = export_rulesets.expected_exports(
-                    source_dir, root / "exports"
+                    source_dir, root / "exports", root / "clients"
                 )
 
             legacy_rules = root / "Surge" / "rules" / "OldName.list"
@@ -172,10 +174,16 @@ class RulesetExportTests(unittest.TestCase):
                 {"OldName": "sample"},
                 clear=True,
             ):
-                expected = export_rulesets.expected_exports(source_dir, output_dir)
+                expected = export_rulesets.expected_exports(
+                    source_dir, output_dir, root / "clients"
+                )
 
-                self.assertEqual(len(expected), 5)
-                self.assertTrue(export_rulesets.check_exports(source_dir, output_dir))
+                self.assertEqual(len(expected), 7)
+                self.assertTrue(
+                    export_rulesets.check_exports(
+                        source_dir, output_dir, root / "clients"
+                    )
+                )
             for path, content in expected.items():
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(content, encoding="utf-8")
@@ -184,7 +192,12 @@ class RulesetExportTests(unittest.TestCase):
                 {"OldName": "sample"},
                 clear=True,
             ):
-                self.assertEqual(export_rulesets.check_exports(source_dir, output_dir), [])
+                self.assertEqual(
+                    export_rulesets.check_exports(
+                        source_dir, output_dir, root / "clients"
+                    ),
+                    [],
+                )
             legacy_rules = root / "Surge" / "rules" / "OldName.list"
             legacy_rules.write_text("stale\n", encoding="utf-8")
             with patch.dict(
@@ -192,7 +205,70 @@ class RulesetExportTests(unittest.TestCase):
                 {"OldName": "sample"},
                 clear=True,
             ):
-                self.assertTrue(export_rulesets.check_exports(source_dir, output_dir))
+                self.assertTrue(
+                    export_rulesets.check_exports(
+                        source_dir, output_dir, root / "clients"
+                    )
+                )
+
+
+class ClientProfileTests(unittest.TestCase):
+    def test_legacy_surge_profile_is_generated_from_canonical_profile(self) -> None:
+        self.assertTrue(generate_profiles.check_profile())
+
+    def test_mihomo_rule_set_references_have_providers_and_files(self) -> None:
+        profile_path = ROOT / "clients" / "mihomo" / "Ticket.yaml"
+        content = profile_path.read_text(encoding="utf-8")
+        providers_block = content.split("\nrule-providers:\n", 1)[1].split(
+            "\nrules:\n", 1
+        )[0]
+        provider_names = set(
+            re.findall(r"^  ([a-z0-9-]+):$", providers_block, re.MULTILINE)
+        )
+        referenced_names = set(
+            re.findall(r"^\s+- RULE-SET,([a-z0-9-]+),", content, re.MULTILINE)
+        )
+
+        self.assertEqual(referenced_names - provider_names, set())
+        self.assertEqual(provider_names - referenced_names, set())
+        client_providers = {}
+        for entry in re.split(r"(?m)(?=^  [a-z0-9-]+:$)", providers_block):
+            provider_match = re.match(r"^  ([a-z0-9-]+):\n", entry)
+            file_match = re.search(
+                r"^    url: https://raw\.githubusercontent\.com/"
+                r"TakumiOnTheMoon/intl\.AirTicket/refs/heads/main/"
+                r"clients/mihomo/rules/([a-z0-9-]+\.yaml)$",
+                entry,
+                re.MULTILINE,
+            )
+            if provider_match and file_match:
+                client_providers[provider_match.group(1)] = file_match.group(1)
+
+        self.assertEqual(len(client_providers), 8)
+        self.assertLessEqual(set(client_providers), referenced_names)
+        self.assertTrue(
+            all(
+                (ROOT / "clients" / "mihomo" / "rules" / name).is_file()
+                for name in client_providers.values()
+            )
+        )
+
+    def test_shadowrocket_profile_uses_generated_air_ticket_lists(self) -> None:
+        profile_path = ROOT / "clients" / "shadowrocket" / "Ticket.conf"
+        content = profile_path.read_text(encoding="utf-8")
+        referenced = re.findall(
+            r"raw\.githubusercontent\.com/TakumiOnTheMoon/intl\.AirTicket/"
+            r"refs/heads/main/clients/shadowrocket/rules/([a-z0-9-]+\.list)",
+            content,
+        )
+
+        self.assertEqual(len(referenced), 8)
+        self.assertTrue(
+            all(
+                (ROOT / "clients" / "shadowrocket" / "rules" / name).is_file()
+                for name in referenced
+            )
+        )
 
 
 if __name__ == "__main__":

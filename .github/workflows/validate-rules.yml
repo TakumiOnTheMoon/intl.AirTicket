@@ -41,5 +41,7 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Validate rulesets
         run: python3 scripts/validate_rulesets.py
-      - name: Check client exports
+      - name: Check client rules and compatibility aliases
         run: python3 scripts/export_rulesets.py --check
+      - name: Check legacy profile compatibility copy
+        run: python3 scripts/generate_profiles.py --check
