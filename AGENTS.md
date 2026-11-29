@@ -74,6 +74,12 @@ For each newly researched financial service or domain, record its country, categ
 - Inspect `git status` before editing. Preserve unrelated user changes and never add incidental files such as `.DS_Store`.
 - Each completed logical change must be committed promptly. Do not combine unrelated countries, services, refactors, or documentation work in one commit.
 - Stage only files belonging to the change, review the staged diff, run the required validation, then commit.
+- The user requests automatic commit and push for completed, validated task changes. Push each logical commit to this repository's configured upstream branch; do not leave completed work only in the local worktree.
+- Before pushing, verify the target repository, branch, upstream, and staged content. Run a public-content secret/privacy review; never publish credentials, subscription URLs, real proxy endpoints, local network data, or identifying household details.
+- Do not stage or publish unrelated pre-existing changes or work from another agent. If the worktree contains unrelated changes, stage only the explicit task paths and preserve the rest.
+- After pushing, verify that the local branch matches its upstream and report the commit and push status. If the push is rejected, fetch and inspect remote commits; integrate safely only when there are no conflicts. Never force-push or overwrite remote history. Stop and report conflicts, branch protection, or permission failures.
+- Remove only temporary files created by the current task after their use; preserve pre-existing files, caches, and other agents' work. Verify task-created temporary files are gone.
+- End each task with a structured report: completed work, not done or blocked, validation, cleanup, Git commit/push status, and recommended next step. Do not describe unverified or blocked work as complete.
 - Use Conventional Commits in imperative, specific English. Preferred scopes are `rules`, `surge`, `docs`, and `chore`.
 
 Examples:
@@ -98,4 +104,5 @@ Before declaring a change complete, confirm:
 - Static validation, scope review, and any available Surge smoke/behavior tests have passed or their limitations are stated.
 - Required README and CHANGELOG updates are included.
 - Only intended files are staged.
-- A focused Conventional Commit has been created.
+- A focused Conventional Commit has been created and pushed to the configured upstream.
+- Task-created temporary files are cleaned up and the task ends with the structured status report.
