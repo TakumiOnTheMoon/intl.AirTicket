@@ -1,7 +1,8 @@
-# NAME: DE Financial & Telecommunication
+# DEPRECATED: use finance-telecom-germany.yaml.
+# NAME: Germany Finance and Telecommunications
 # AUTHOR: TakumiOnTheMoon
-# UPDATED: 2026-11-04
-# GENERATED FROM: Surge/rules/Fin_Tel_DE.list; edit the canonical source instead.
+# UPDATED: 2026-11-29
+# GENERATED FROM: rules/finance-telecom-germany.list; edit the canonical source instead.
 payload:
   - DOMAIN-SUFFIX,deutsche-bank.de
   - DOMAIN-SUFFIX,db.com

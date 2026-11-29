@@ -3,17 +3,25 @@ name: Validate Surge rulesets
 on:
   push:
     paths:
+      - "rules/**"
       - "Surge/rules/**"
-      - "Surge/sources/**"
+      - "Surge/conf/**"
       - "exports/**"
+      - "clients/**"
+      - "README.md"
+      - "AGENTS.md"
       - "scripts/**"
       - "tests/**"
       - ".github/workflows/validate-rules.yml"
   pull_request:
     paths:
+      - "rules/**"
       - "Surge/rules/**"
-      - "Surge/sources/**"
+      - "Surge/conf/**"
       - "exports/**"
+      - "clients/**"
+      - "README.md"
+      - "AGENTS.md"
       - "scripts/**"
       - "tests/**"
       - ".github/workflows/validate-rules.yml"

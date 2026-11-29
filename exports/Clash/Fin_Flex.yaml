@@ -1,7 +1,8 @@
+# DEPRECATED: use finance-flexible.yaml.
 # NAME: Financial Flexible Services
 # AUTHOR: TakumiOnTheMoon
-# UPDATED: 2026-11-04
-# GENERATED FROM: Surge/rules/Fin_Flex.list; edit the canonical source instead.
+# UPDATED: 2026-11-29
+# GENERATED FROM: rules/finance-flexible.list; edit the canonical source instead.
 payload:
   - DOMAIN-SUFFIX,paypal.com
   - DOMAIN-SUFFIX,paypalobjects.com

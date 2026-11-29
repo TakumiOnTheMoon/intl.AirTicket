@@ -1,7 +1,8 @@
-# NAME: UK Financial & Telecommunication
+# DEPRECATED: use finance-telecom-united-kingdom.yaml.
+# NAME: United Kingdom Finance and Telecommunications
 # AUTHOR: TakumiOnTheMoon
-# UPDATED: 2026-11-04
-# GENERATED FROM: Surge/rules/Fin_Tel_UK.list; edit the canonical source instead.
+# UPDATED: 2026-11-29
+# GENERATED FROM: rules/finance-telecom-united-kingdom.list; edit the canonical source instead.
 payload:
   - DOMAIN-SUFFIX,hsbc.co.uk
   - DOMAIN-SUFFIX,lloydsbank.com

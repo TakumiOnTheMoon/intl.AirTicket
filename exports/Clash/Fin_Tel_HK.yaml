@@ -1,7 +1,8 @@
-# NAME: HK Financial & Telecommunication
+# DEPRECATED: use finance-telecom-hong-kong.yaml.
+# NAME: Hong Kong Finance and Telecommunications
 # AUTHOR: TakumiOnTheMoon
-# UPDATED: 2026-11-04
-# GENERATED FROM: Surge/rules/Fin_Tel_HK.list; edit the canonical source instead.
+# UPDATED: 2026-11-29
+# GENERATED FROM: rules/finance-telecom-hong-kong.list; edit the canonical source instead.
 payload:
   - DOMAIN-SUFFIX,hsbc.com.hk
   - DOMAIN-SUFFIX,hangseng.com

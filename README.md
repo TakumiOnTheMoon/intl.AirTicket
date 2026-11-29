@@ -82,46 +82,56 @@ For financial and risk-sensitive platforms, this project **strongly recommends**
 ```text
 .
 ├── .github/workflows/validate-rules.yml  # Ruleset CI
+├── rules/                                # Canonical, client-independent domain rules
+│   ├── sources/                          # Evidence for newly researched domains
+│   └── *.list                            # Lowercase kebab-case source lists
+├── Surge/
+│   ├── conf/Ticket.conf                  # Reusable Surge example profile
+│   └── rules/                            # Generated legacy RAW URL aliases
 ├── clients/
-│   └── README.md                         # Multi-client layout and adapter guide
+│   └── README.md                         # Client format and adapter guide
 ├── scripts/
 │   ├── validate_rulesets.py             # Canonical rules validation
-│   └── export_rulesets.py               # Generated client formats
-├── Surge/
-│   ├── conf/Ticket.conf                  # Reusable example profile
-│   ├── conf/README.md                    # Configuration writing standard
-│   ├── rules/                            # Policy-free canonical rulesets
-│   └── sources/README.md                 # Evidence requirements for new finance domains
+│   └── export_rulesets.py               # Client outputs and legacy aliases
 ├── exports/
-│   ├── Shadowrocket/                     # Generated policy-free .list files
-│   └── Clash/                            # Generated Mihomo/Clash Meta YAML providers
+│   ├── Shadowrocket/                     # Generated rule lists
+│   └── Clash/                            # Generated Mihomo/Clash Meta providers
 ├── tests/                                # Validator and exporter regression tests
 ├── AGENTS.md                             # Repository-specific AI agent guidance
 ├── CHANGELOG.md
 └── README.md
 ```
 
-The rules are grouped by region and category. Existing filenames are stable because consumer profiles may reference them.
+The canonical rules are grouped by service and region. Names use lowercase
+kebab-case and avoid client-specific prefixes:
 
 | Ruleset | Scope |
 | --- | --- |
-| `AppleIntelligence.list` | Apple Intelligence, Siri, APNs push, and relay domains |
-| `AppleLocations.list` | Apple location and mapping services |
-| `DevTools.list` | Developer tools and package registries |
-| `Fin_Flex.list` | Multi-region financial services |
-| `Fin_Tel_CA.list` | Canada finance and telecom |
-| `Fin_Tel_DE.list` | Germany finance and telecom |
-| `Fin_Tel_HK.list` | Hong Kong finance and telecom |
-| `Fin_Tel_UK.list` | United Kingdom finance and telecom |
-| `Fin_Tel_US.list` | United States finance and telecom |
+| `apple-intelligence.list` | Apple Intelligence, Siri, APNs push, and relay domains |
+| `apple-locations.list` | Apple location, mapping, and device services |
+| `developer-tools.list` | Developer tools and package registries |
+| `finance-flexible.list` | Multi-region financial services |
+| `finance-telecom-canada.list` | Canada finance and telecom |
+| `finance-telecom-germany.list` | Germany finance and telecom |
+| `finance-telecom-hong-kong.list` | Hong Kong finance and telecom |
+| `finance-telecom-united-kingdom.list` | United Kingdom finance and telecom |
+| `finance-telecom-united-states.list` | United States finance and telecom |
 
-Each ruleset is **self-contained** and intended to be referenced from a Surge profile. It matches traffic only; routing policy remains in the consumer's configuration.
+Each ruleset is **self-contained** and intended to be referenced from a client
+profile. It matches traffic only; routing policy remains in the consumer's
+configuration. The old `Surge/rules/` URLs and old generated export filenames
+remain available as generated compatibility aliases during migration.
 
 ---
 
 ## 📱 Other clients / 其他客户端
 
-`Surge/rules/` remains the canonical, policy-free domain source, and its public paths are kept stable for existing consumers. Shadowrocket and Mihomo/Clash Meta outputs are already generated from those sources. See [`clients/README.md`](./clients/README.md) for the repository layout and the process for adding another client. Run `python3 scripts/export_rulesets.py` to regenerate the client outputs under `exports/`; CI checks that generated output stays synchronized.
+`rules/` is the canonical, policy-free domain source. Surge, Shadowrocket, and
+Mihomo/Clash Meta use generated or compatible client formats. See
+[`clients/README.md`](./clients/README.md) for the repository layout and the
+process for adding another client. Run `python3 scripts/export_rulesets.py`
+to regenerate outputs under `exports/` and keep legacy URLs synchronized;
+CI checks all generated files.
 
 The generated files contain matching rules only. Assign the desired policy in each client's own profile. For Clash Meta/Mihomo, configure a `classical` rule provider with `format: yaml`, then reference it using that profile's policy:
 
@@ -131,8 +141,8 @@ rule-providers:
     type: http
     behavior: classical
     format: yaml
-    path: ./rules/intl-us-finance.yaml
-    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/main/exports/Clash/Fin_Tel_US.yaml
+    path: ./rules/finance-telecom-united-states.yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/main/exports/Clash/finance-telecom-united-states.yaml
     interval: 86400
 rules:
   - RULE-SET,intl-us-finance,US-FIN
@@ -140,7 +150,9 @@ rules:
 
 In Shadowrocket, import the generated list as a `RULE-SET` and assign its policy in the Shadowrocket profile. App-level import testing has not been run in this repository; treat the exports as format targets until verified in the specific client/version you use. Legacy Clash variants may require a different provider format.
 
-For finance-domain expansion, add the source and ownership assessment to [`Surge/sources/README.md`](./Surge/sources/README.md). Existing rule entries have not all been backfilled into an evidence ledger.
+For finance-domain expansion, add the source and ownership assessment to
+[`rules/sources/README.md`](./rules/sources/README.md). Existing rule entries
+have not all been backfilled into an evidence ledger.
 
 ---
 
@@ -148,8 +160,8 @@ For finance-domain expansion, add the source and ownership assessment to [`Surge
 
 ### 1️⃣ Reference ruleset in Surge / 在 Surge 中引用规则
 
-[Rule]  
-RULE-SET,Fin_Flex,FIN-FLEX
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/main/rules/finance-flexible.list,FIN-FLEX
 
 ### 2️⃣ Define flexible policy group / 定义策略组
 
@@ -159,7 +171,11 @@ FIN-FLEX = select, US-FIN, HK-FIN, SG-FIN, DIRECT
 - Switch routing **only at the policy level / 只在策略层切换**  
 - Ruleset files do **not** need to be modified when changing regions / 切换地区时无需修改规则文件
 
-For services with accounts in more than one country—such as American Express, Wise, Revolut, BMO, or Scotiabank—keep the service in `Fin_Flex.list` and manually select the exit country that matches the account currently in use. A domain rule cannot safely infer account jurisdiction from the browser session.
+For services with accounts in more than one country—such as American Express,
+Wise, Revolut, BMO, or Scotiabank—keep the service in
+`finance-flexible.list` and manually select the exit country that matches the
+account currently in use. A domain rule cannot safely infer account
+jurisdiction from the browser session.
 
 ### Configuration template / 配置模板
 
@@ -216,7 +232,11 @@ python3 scripts/export_rulesets.py --check
 
 Both checks are also run by GitHub Actions for changes to rulesets, tests, or the validator. The validator rejects malformed metadata, unsupported rule types, invalid domains, policy-bearing lines, and duplicate domains. Parent/child suffix overlaps are reported for manual review because some may be intentional. It is not a substitute for checking official service evidence or testing a ruleset in Surge.
 
-The current `.list` files remain the canonical, policy-free domain data. Other clients can be supported with generated adapters (for example, provider/YAML exports), but each client format must be verified independently; do not maintain copied lists by hand or embed routing policies in the canonical files.
+The `.list` files in `rules/` are the canonical, policy-free domain data. Other
+clients can be supported with generated adapters (for example, provider/YAML
+exports), but each client format must be verified independently; do not
+maintain copied lists by hand or embed routing policies in the canonical
+files.
 
 Repository-specific instructions for AI agents and contributors are maintained in [`AGENTS.md`](./AGENTS.md). Tracked Surge configuration conventions are documented in [`Surge/conf/README.md`](./Surge/conf/README.md).
 For Surge syntax, agents should consult the official [LLM documentation index](https://nssurge.com/llms.txt) and the specific current documentation it references. Live profile syncing, symlink creation, and automatic reload/deployment are intentionally outside this repository's maintenance workflow.

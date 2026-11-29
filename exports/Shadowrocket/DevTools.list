@@ -1,8 +1,9 @@
-# GENERATED FROM: Surge/rules/DevTools.list; edit the canonical source instead.
+# DEPRECATED: use developer-tools.list.
+# GENERATED FROM: rules/developer-tools.list; edit the canonical source instead.
 #########################################
-# NAME: Dev Tools
+# NAME: Developer Tools
 # AUTHOR: TakumiOnTheMoon
-# UPDATED: 2026-11-04
+# UPDATED: 2026-11-29
 # DESCRIPTION: 开发环境常用国外服务（代码托管 / 包管理 / 构建工具 / 容器等）
 #########################################
 

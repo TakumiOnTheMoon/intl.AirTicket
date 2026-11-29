@@ -8,7 +8,8 @@ The main task is to collect and maintain service domains that may require a stab
 
 ## Non-negotiable ruleset principles
 
-- Keep rulesets policy-free. Do not add proxy groups, `select`, `url-test`, `fallback`, `load-balance`, `FINAL`, or policy names to files under `Surge/rules/`.
+- Keep rulesets policy-free. Do not add proxy groups, `select`, `url-test`, `fallback`, `load-balance`, `FINAL`, or policy names to files under `rules/`.
+- Use lowercase kebab-case for canonical filenames; use descriptive service/category names and spell out country names for regional lists.
 - Prefer `DOMAIN-SUFFIX` for a service's primary, owned domain.
 - Use a more specific rule type only when a suffix would create a documented false positive, or when a shared CDN, API, identity, or anti-fraud endpoint is required.
 - Do not add broad third-party infrastructure domains (for example, generic cloud, CDN, analytics, CAPTCHA, or identity providers) without showing that the specific service requires it and assessing its impact on unrelated traffic.
@@ -33,7 +34,7 @@ Before adding, removing, or changing a domain:
 - Treat this file as the source of truth for repository-specific agent behavior. Read it before changing rules, configuration examples, or maintenance automation.
 - Keep personal Surge profiles and credentials outside the repository. Do not inspect external profiles unless the user explicitly authorizes it; when authorized, use them only for the requested check and never print, copy, commit, or otherwise expose their contents. Never make an external profile a default edit target.
 - Do not add local machine files, credentials, subscription URLs, or user-specific routing policy to the repository.
-- Preserve the existing `Surge/rules/` paths unless a migration includes updates to all references and is explicitly justified; consumers may depend on these paths.
+- Treat `rules/` as the only editable canonical source. Preserve existing `Surge/rules/` and old `exports/` filenames as generated compatibility aliases because consumers may depend on their public RAW URLs; update the alias map and regenerate rather than hand-editing those files.
 - Follow [`Surge/conf/README.md`](Surge/conf/README.md) when editing tracked configuration examples. Keep changes minimal and update every ruleset reference when a file is removed or renamed.
 
 ## Surge documentation and live-profile safety
@@ -43,7 +44,7 @@ Before adding, removing, or changing a domain:
 - Keep this repository focused on reusable, policy-free rulesets and the sanitized `Surge/conf/Ticket.conf` example. Do not add scripts, live-profile automation, or proxy/policy behavior as part of routine rules maintenance.
 - Never create or alter symlinks to Surge's live profile directory, reload/import a production profile, or automatically deploy/roll back changes. Use static checks and, when available, validate an isolated test configuration. Ask for explicit authorization before any live-profile operation.
 - Do not modify real proxy endpoints, IP addresses, passwords, tokens, subscription URLs, DNS, gateway, or MITM settings. If a separate task explicitly requires editing a local profile, keep the change narrowly scoped, preserve unrelated settings, and do not expose secret values in output or version control.
-- A request to force `DIRECT`, bind a proxy policy, or define a strategy group is outside the pure-ruleset contract. Do not encode it in `Surge/rules/`; clarify the scope or handle it separately in a sanitized example only when explicitly requested.
+- A request to force `DIRECT`, bind a proxy policy, or define a strategy group is outside the pure-ruleset contract. Do not encode it in `rules/`; clarify the scope or handle it separately in a sanitized example only when explicitly requested.
 - Keep scripts within `scripts/` limited to repository maintenance and validation unless the project scope is explicitly expanded. Any Surge scripting feature must be based on the official documentation and must not be silently mounted into a profile.
 
 ## Required validation for every ruleset change
@@ -51,9 +52,9 @@ Before adding, removing, or changing a domain:
 Run and record the relevant checks before committing:
 
 1. **Format and syntax** — inspect changed lines; every active rule must use a Surge-supported rule type and have the expected comma-separated fields. Ensure there are no blank domain values, malformed comments, or accidental policy bindings.
-2. **Duplicate and overlap review** — check exact duplicates within the changed file and across `Surge/rules/`. Review parent/child suffix overlaps and retain only intentional ones.
+2. **Duplicate and overlap review** — check exact duplicates within the changed file and across `rules/`. Review parent/child suffix overlaps and retain only intentional ones.
 3. **Scope review** — verify country and service-category placement, and evaluate likely routing impact and possible false positives.
-4. **Configuration reference review** — when adding, renaming, moving, or deleting a ruleset, check `Surge/conf/Ticket.conf`, README examples, and any relevant documentation for references that must be updated.
+4. **Configuration reference review** — when adding, renaming, moving, or deleting a ruleset, check `Surge/conf/Ticket.conf`, README examples, generated aliases, and relevant documentation for references that must be updated.
 5. **Surge import smoke test** — when Surge is available, import or reload the affected ruleset in a test configuration and verify it parses without errors. If Surge is unavailable, state that the smoke test was not run and perform the static checks above.
 6. **Behavior check when feasible** — test representative official web/app endpoints through the intended policy and verify that expected traffic matches the rule. Do not log in, transact, or bypass security controls unless explicitly authorized.
 
@@ -61,7 +62,7 @@ Run `python3 -m unittest discover -s tests -v`, `python3 scripts/validate_rulese
 
 For multi-client support, treat these domain-only rules as canonical source data. Do not hand-maintain parallel copies; generate client-specific formats from the canonical rules only after checking each target client's current import/provider syntax. Keep routing policies outside the source domain lists, and do not claim app-level compatibility until representative exports have been tested with the target client or its parser.
 
-For each newly researched financial service or domain, record its country, category, source URL, evidence type, verification date, match scope, and ownership/false-positive assessment in `Surge/sources/`. This evidence ledger is additive; existing lists are not assumed to be fully audited. Treat public rule repositories and search results as leads, not proof.
+For each newly researched financial service or domain, record its country, category, source URL, evidence type, verification date, match scope, and ownership/false-positive assessment in `rules/sources/`. This evidence ledger is additive; existing lists are not assumed to be fully audited. Treat public rule repositories and search results as leads, not proof.
 
 ## Documentation and change log
 

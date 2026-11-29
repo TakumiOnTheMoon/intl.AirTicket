@@ -1,8 +1,9 @@
-# GENERATED FROM: Surge/rules/AppleLocations.list; edit the canonical source instead.
+# DEPRECATED: use apple-locations.list.
+# GENERATED FROM: rules/apple-locations.list; edit the canonical source instead.
 #########################################
-# NAME: Apple Driver & Location
+# NAME: Apple Location and Device Services
 # AUTHOR: TakumiOnTheMoon
-# UPDATED: 2026-11-04
+# UPDATED: 2026-11-29
 # DESCRIPTION: Apple 定位、配置、地图、驱动相关服务域名
 #########################################
 

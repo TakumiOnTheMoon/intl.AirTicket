@@ -1,8 +1,9 @@
-# GENERATED FROM: Surge/rules/AppleIntelligence.list; edit the canonical source instead.
+# DEPRECATED: use apple-intelligence.list.
+# GENERATED FROM: rules/apple-intelligence.list; edit the canonical source instead.
 #########################################
 # NAME: Apple Intelligence
 # AUTHOR: TakumiOnTheMoon
-# UPDATED: 2026-11-04
+# UPDATED: 2026-11-29
 # DESCRIPTION: Apple Intelligence, Siri, APNs push and relay domains
 #########################################
 

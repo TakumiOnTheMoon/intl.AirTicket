@@ -4,7 +4,10 @@ This standard applies to tracked Surge configuration examples such as [`Ticket.c
 
 ## File layout
 
-- Keep reusable profile examples in `Surge/conf/` and canonical policy-free domain lists in `Surge/rules/`.
+- Keep reusable Surge profile examples in `Surge/conf/` and canonical,
+  client-independent policy-free domain lists in the top-level `rules/`.
+- Treat `Surge/rules/` as generated compatibility aliases only; update the
+  canonical lists and regenerate rather than editing those files directly.
 - Preserve the existing section order used by the example profile unless a documented Surge requirement calls for a change:
   `[General]`, `[Proxy]`, `[Proxy Group]`, `[Rule]`, followed by optional sections such as `[Host]`, `[URL Rewrite]`, `[Script]`, `[MITM]`.
 - Use one section header per line, exactly as supported by Surge. Do not duplicate a section to append items; add them to the existing section.

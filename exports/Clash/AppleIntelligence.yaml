@@ -1,7 +1,8 @@
+# DEPRECATED: use apple-intelligence.yaml.
 # NAME: Apple Intelligence
 # AUTHOR: TakumiOnTheMoon
-# UPDATED: 2026-11-04
-# GENERATED FROM: Surge/rules/AppleIntelligence.list; edit the canonical source instead.
+# UPDATED: 2026-11-29
+# GENERATED FROM: rules/apple-intelligence.list; edit the canonical source instead.
 payload:
   - DOMAIN-SUFFIX,push.apple.com
   - DOMAIN-SUFFIX,smoot.apple.com

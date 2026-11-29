@@ -24,7 +24,7 @@ class RulesetValidatorTests(unittest.TestCase):
     def validate_content(self, content: str) -> tuple[list[str], list[str], int, int]:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
-            rules_dir = root / "Surge" / "rules"
+            rules_dir = root / "rules"
             rules_dir.mkdir(parents=True)
             (rules_dir / "test.list").write_text(content, encoding="utf-8")
             with (
@@ -108,7 +108,7 @@ class RulesetValidatorTests(unittest.TestCase):
 
 class RulesetExportTests(unittest.TestCase):
     def test_clash_provider_keeps_policy_out_of_payload(self) -> None:
-        source = ROOT / "Surge" / "rules" / "sample.list"
+        source = ROOT / "rules" / "sample.list"
         content = HEADER + "\nDOMAIN-SUFFIX,example.com\n" + EOF_MARKER + "\n"
 
         output = export_rulesets.render_clash_provider(source, content)
@@ -118,18 +118,48 @@ class RulesetExportTests(unittest.TestCase):
         self.assertNotIn(",PROXY", output)
 
     def test_shadowrocket_export_preserves_canonical_rule_lines(self) -> None:
-        source = ROOT / "Surge" / "rules" / "sample.list"
+        source = ROOT / "rules" / "sample.list"
         content = HEADER + "\nDOMAIN,login.example.com\n" + EOF_MARKER + "\n"
 
         output = export_rulesets.render_shadowrocket(source, content)
 
         self.assertIn("DOMAIN,login.example.com\n", output)
-        self.assertIn("GENERATED FROM: Surge/rules/sample.list", output)
+        self.assertIn("GENERATED FROM: rules/sample.list", output)
+
+    def test_legacy_raw_paths_are_generated_from_canonical_rules(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            source_dir = root / "rules"
+            source_dir.mkdir()
+            source_path = source_dir / "sample.list"
+            content = HEADER + "\nDOMAIN-SUFFIX,example.com\n" + EOF_MARKER + "\n"
+            source_path.write_text(content, encoding="utf-8")
+
+            with patch.dict(
+                export_rulesets.LEGACY_RULESET_PATHS,
+                {"OldName": "sample"},
+                clear=True,
+            ):
+                expected = export_rulesets.expected_exports(
+                    source_dir, root / "exports"
+                )
+
+            legacy_rules = root / "Surge" / "rules" / "OldName.list"
+            legacy_shadowrocket = root / "exports" / "Shadowrocket" / "OldName.list"
+            legacy_clash = root / "exports" / "Clash" / "OldName.yaml"
+            self.assertIn("DEPRECATED", expected[legacy_rules])
+            self.assertIn("rules/sample.list", expected[legacy_rules])
+            self.assertEqual(
+                export_rulesets.active_rules(expected[legacy_rules]),
+                export_rulesets.active_rules(content),
+            )
+            self.assertIn("DOMAIN-SUFFIX,example.com", expected[legacy_shadowrocket])
+            self.assertIn("payload:", expected[legacy_clash])
 
     def test_export_check_detects_missing_or_stale_files(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
-            source_dir = root / "Surge" / "rules"
+            source_dir = root / "rules"
             source_dir.mkdir(parents=True)
             source_path = source_dir / "sample.list"
             source_path.write_text(
@@ -137,16 +167,32 @@ class RulesetExportTests(unittest.TestCase):
                 encoding="utf-8",
             )
             output_dir = root / "exports"
-            expected = export_rulesets.expected_exports(source_dir, output_dir)
+            with patch.dict(
+                export_rulesets.LEGACY_RULESET_PATHS,
+                {"OldName": "sample"},
+                clear=True,
+            ):
+                expected = export_rulesets.expected_exports(source_dir, output_dir)
 
-            self.assertEqual(len(expected), 2)
-            self.assertTrue(export_rulesets.check_exports(source_dir, output_dir))
+                self.assertEqual(len(expected), 5)
+                self.assertTrue(export_rulesets.check_exports(source_dir, output_dir))
             for path, content in expected.items():
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(content, encoding="utf-8")
-            self.assertEqual(export_rulesets.check_exports(source_dir, output_dir), [])
-            next(iter(expected)).write_text("stale\n", encoding="utf-8")
-            self.assertTrue(export_rulesets.check_exports(source_dir, output_dir))
+            with patch.dict(
+                export_rulesets.LEGACY_RULESET_PATHS,
+                {"OldName": "sample"},
+                clear=True,
+            ):
+                self.assertEqual(export_rulesets.check_exports(source_dir, output_dir), [])
+            legacy_rules = root / "Surge" / "rules" / "OldName.list"
+            legacy_rules.write_text("stale\n", encoding="utf-8")
+            with patch.dict(
+                export_rulesets.LEGACY_RULESET_PATHS,
+                {"OldName": "sample"},
+                clear=True,
+            ):
+                self.assertTrue(export_rulesets.check_exports(source_dir, output_dir))
 
 
 if __name__ == "__main__":
