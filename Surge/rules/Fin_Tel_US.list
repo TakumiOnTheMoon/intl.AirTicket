@@ -143,6 +143,5 @@ DOMAIN-SUFFIX,ss.epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org
 
 # T-Mobile IMS 通信辅助域名
 DOMAIN-SUFFIX,msg.fi.google.com
-DOMAIN-SUFFIX,t-mobile.com
 
 ################## EOF ##################

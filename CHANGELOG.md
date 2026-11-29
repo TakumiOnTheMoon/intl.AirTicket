@@ -25,6 +25,7 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 - Removed broad third-party analytics/API domains and redundant country-list entries from finance rulesets.
 - Replaced broad BT/P2P keyword matching with explicit tracker and DHT domains, and narrowed Apple matching to owned or exact relay hostnames.
 ### Fixed
+- Removed a duplicate `t-mobile.com` rule from the US telecom ruleset after syncing the latest upstream update.
 ### Removed
 
 ## [0.1.0] - 2026-02-02

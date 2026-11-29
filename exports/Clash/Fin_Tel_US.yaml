@@ -93,4 +93,8 @@ payload:
   - DOMAIN-SUFFIX,fi.google.com
   - DOMAIN-SUFFIX,ting.com
   - DOMAIN-SUFFIX,boostmobile.com
+  - DOMAIN-SUFFIX,epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
+  - DOMAIN-SUFFIX,ss.epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
+  - DOMAIN-SUFFIX,ss.epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org
+  - DOMAIN-SUFFIX,msg.fi.google.com
 ################## EOF ##################
