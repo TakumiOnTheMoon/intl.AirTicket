@@ -107,8 +107,7 @@ kebab-case and avoid client-specific prefixes:
 | --- | --- |
 | `apple-intelligence.list` | Apple Intelligence, Siri, APNs push, and relay domains |
 | `apple-locations.list` | Apple location, mapping, and device services |
-| `developer-tools.list` | Developer tools and package registries |
-| `dev-nexus.list` | Windows/macOS package managers, IDE extensions, coding assistants, and cloud development |
+| `developer-tools.list` | Developer tools, Windows/macOS package managers, IDE extensions, and cloud development |
 | `finance-flexible.list` | Multi-region financial services |
 | `finance-telecom-canada.list` | Canada finance and telecom |
 | `finance-telecom-germany.list` | Germany finance and telecom |
