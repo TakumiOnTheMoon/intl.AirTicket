@@ -1,0 +1,55 @@
+# NAME: Dev Nexus
+# AUTHOR: TakumiOnTheMoon
+# UPDATED: 2026-12-01
+# DESCRIPTION: Developer package managers, IDE extensions, coding assistants, and cloud development services
+#########################################
+
+# =========================
+# Windows package managers
+# =========================
+DOMAIN,cdn.winget.microsoft.com
+DOMAIN-SUFFIX,chocolatey.org
+DOMAIN-SUFFIX,scoop.sh
+
+# =========================
+# macOS and cross-platform package managers
+# =========================
+DOMAIN-SUFFIX,brew.sh
+DOMAIN-SUFFIX,macports.org
+DOMAIN-SUFFIX,nixos.org
+DOMAIN-SUFFIX,nix.dev
+
+# =========================
+# VS Code and IDE extensions
+# =========================
+DOMAIN,marketplace.visualstudio.com
+DOMAIN-SUFFIX,vsassets.io
+DOMAIN-SUFFIX,open-vsx.org
+DOMAIN-SUFFIX,vscode.dev
+DOMAIN-SUFFIX,jetbrains.com
+DOMAIN-SUFFIX,zed.dev
+
+# =========================
+# AI coding assistants
+# =========================
+DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN-SUFFIX,cline.bot
+DOMAIN-SUFFIX,cursor.com
+DOMAIN-SUFFIX,cursor.sh
+DOMAIN-SUFFIX,codeium.com
+DOMAIN-SUFFIX,windsurf.com
+
+# =========================
+# Cloud development and infrastructure tooling
+# =========================
+DOMAIN-SUFFIX,gitpod.io
+DOMAIN-SUFFIX,codesandbox.io
+DOMAIN-SUFFIX,stackblitz.com
+DOMAIN-SUFFIX,devcontainers.org
+DOMAIN-SUFFIX,containers.dev
+DOMAIN-SUFFIX,hashicorp.com
+DOMAIN-SUFFIX,terraform.io
+DOMAIN-SUFFIX,pulumi.com
+DOMAIN-SUFFIX,opentofu.org
+
+################## EOF ##################

@@ -200,7 +200,8 @@ class ClientProfileTests(unittest.TestCase):
             if provider_match and file_match:
                 client_providers[provider_match.group(1)] = file_match.group(1)
 
-        self.assertEqual(len(client_providers), 8)
+        self.assertEqual(len(client_providers), 9)
+        self.assertIn("dev-nexus.yaml", client_providers.values())
         self.assertLessEqual(set(client_providers), referenced_names)
         self.assertTrue(
             all(
@@ -218,13 +219,22 @@ class ClientProfileTests(unittest.TestCase):
             content,
         )
 
-        self.assertEqual(len(referenced), 8)
+        self.assertEqual(len(referenced), 9)
+        self.assertIn("dev-nexus.list", referenced)
         self.assertTrue(
             all(
                 (ROOT / "rules" / name).is_file()
                 for name in referenced
             )
         )
+
+    def test_surge_dev_nexus_follows_existing_developer_tools(self) -> None:
+        profile_path = ROOT / "clients" / "surge" / "Ticket.conf"
+        content = profile_path.read_text(encoding="utf-8")
+        developer_tools = content.index("/rules/developer-tools.list")
+        dev_nexus = content.index("/rules/dev-nexus.list")
+
+        self.assertLess(developer_tools, dev_nexus)
 
 
 if __name__ == "__main__":

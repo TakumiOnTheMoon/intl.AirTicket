@@ -577,6 +577,13 @@ rule-providers:
     url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/rules/mihomo/developer-tools.yaml
     path: ./rule-providers/developer-tools.yaml
     interval: 86400
+  dev-nexus:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/TakumiOnTheMoon/intl.AirTicket/refs/heads/main/rules/mihomo/dev-nexus.yaml
+    path: ./rule-providers/dev-nexus.yaml
+    interval: 86400
   bm-apple-news:
     type: http
     behavior: classical
@@ -775,6 +782,7 @@ rules:
   - RULE-SET,finance-telecom-canada,🇨🇦 CA_Nodes
   - RULE-SET,skk-speedtest,🍂 Domestic
   - RULE-SET,developer-tools,🧭 Flexible
+  - RULE-SET,dev-nexus,🧭 Flexible
   - AND,((RULE-SET,skk-cdn-domains),(GEOIP,CN,no-resolve)),🍂 Domestic
   - AND,((RULE-SET,skk-cdn),(GEOIP,CN,no-resolve)),🍂 Domestic
   - AND,((DOMAIN-SUFFIX,googlevideo.com),(GEOIP,CN,no-resolve)),🍂 Domestic
