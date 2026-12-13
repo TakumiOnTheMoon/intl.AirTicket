@@ -1,0 +1,9 @@
+# NAME: BT DHT
+# AUTHOR: TakumiOnTheMoon
+# UPDATED: 2026-12-13
+# GENERATED FROM: rules/bt-dht.list; edit the canonical source instead.
+payload:
+  - DOMAIN,dht.libtorrent.org
+  - DOMAIN,dht.transmissionbt.com
+  - DOMAIN,router.bt.ouinet.work
+################## EOF ##################

@@ -1,0 +1,12 @@
+#########################################
+# NAME: BT DHT
+# AUTHOR: TakumiOnTheMoon
+# UPDATED: 2026-12-13
+# DESCRIPTION: BitTorrent DHT 引导与 Ouinet 代理桥接域名（qBittorrent/libtorrent/Transmission 常用 DHT bootstrap，不包含通用 BT tracker）
+#########################################
+
+DOMAIN,dht.libtorrent.org
+DOMAIN,dht.transmissionbt.com
+DOMAIN,router.bt.ouinet.work
+
+################## EOF ##################
