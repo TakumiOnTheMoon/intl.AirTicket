@@ -6,6 +6,7 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 
 ## [Unreleased]
 ### Added
+- Added `norisbank.de` (norisbank GmbH, Deutsche Bank Gruppe) to `finance-telecom-germany.list`, with evidence in `rules/sources/norisbank.md`; regenerated the Mihomo provider.
 - Expanded `developer-tools.list` with Windows/macOS package managers, IDE extension services, coding assistants, and cloud development tools.
 - Added a dependency-free ruleset validator and GitHub Actions check for syntax, metadata, duplicates, tests, and generated client rules.
 - Added unit tests for validation and Mihomo/Clash Meta rule-provider generation.

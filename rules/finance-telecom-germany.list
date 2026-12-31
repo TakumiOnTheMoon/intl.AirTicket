@@ -1,7 +1,7 @@
 #########################################
 # NAME: Germany Finance and Telecommunications
 # AUTHOR: TakumiOnTheMoon
-# UPDATED: 2026-11-29
+# UPDATED: 2026-12-31
 # DESCRIPTION: 德国本地银行、券商、电信及虚拟运营商规则
 #########################################
 
@@ -10,6 +10,7 @@
 ############################
 DOMAIN-SUFFIX,deutsche-bank.de
 DOMAIN-SUFFIX,db.com
+DOMAIN-SUFFIX,norisbank.de
 DOMAIN-SUFFIX,commerzbank.de
 DOMAIN-SUFFIX,postbank.de
 DOMAIN-SUFFIX,kfw.de
