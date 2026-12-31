@@ -1,7 +1,7 @@
 #########################################
 # NAME: United States Finance and Telecommunications
 # AUTHOR: TakumiOnTheMoon
-# UPDATED: 2026-11-29
+# UPDATED: 2026-12-31
 # DESCRIPTION: 美国主要银行、券商、电信运营商、征信机构域名代理规则清单
 #########################################
 
@@ -136,10 +136,9 @@ DOMAIN-SUFFIX,boostmobile.com
 ##################################
 # WI-FI Calling
 ##################################
-# Ultra Mobile / T-Mobile Wi-Fi Calling ePDG 域名
+# Ultra Mobile / T-Mobile (PLMN 310-260) Wi-Fi Calling ePDG domains
 DOMAIN-SUFFIX,epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
-DOMAIN-SUFFIX,ss.epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
-DOMAIN-SUFFIX,ss.epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org
+DOMAIN-SUFFIX,epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org
 
 # T-Mobile IMS 通信辅助域名
 DOMAIN-SUFFIX,msg.fi.google.com

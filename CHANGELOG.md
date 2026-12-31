@@ -10,6 +10,7 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 - Added a dependency-free ruleset validator and GitHub Actions check for syntax, metadata, duplicates, tests, and generated client rules.
 - Added unit tests for validation and Mihomo/Clash Meta rule-provider generation.
 ### Changed
+- Updated `finance-telecom-united-states.list` Wi-Fi Calling ePDG coverage to match the PLMN 310-260 geo CNAME target (`epdg.epc.geo.mnc260.mcc310.pub.3gppnetwork.org`) and removed two redundant `ss.` subdomain rules already covered by parent suffixes; regenerated the Mihomo provider.
 - Organized Surge, Shadowrocket, and Mihomo profiles in parallel `clients/` subdirectories; consolidated all rule data under `rules/`.
 - Added sanitized Shadowrocket and Mihomo/Clash Meta profile templates based on the Surge example, with documented client-specific routing and DNS limitations.
 - Moved canonical rules and their evidence guide into the client-independent `rules/` directory and adopted lowercase kebab-case filenames.
